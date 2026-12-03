@@ -675,6 +675,25 @@ local tbl =
 						version = 2.1,
 					},
 				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = MoogleTelegraphs and MoogleTelegraphs.Settings\nif settings then\n    local blacklist = settings.aoeIDUserBlacklist\n    local source = \"Lj PvP - Mech Redraw\"\n\n    for id, label in pairs({\n        [9971] = \"Optical Sight\",\n        [9974] = \"Laser X Sword\",\n        [9975] = \"3000-tonze Missile\",\n        [9978] = \"Flarethrower\",\n        [9980] = \"Mega Beam\",\n        [9982] = \"Cannonfire\",\n        [9976] = \"Big Burst\",\n        [9972] = \"Hawk Blaster\"\n    }) do\n        if blacklist[id] == nil then\n            blacklist[id] = {label = label, source = source}\n        end\n    end\nend\n\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"5c0666f9-85bf-e22a-ab86-3f12aa3de490",
+								true,
+							},
+						},
+						name = "Blacklist Mech AoEs in RW",
+						uuid = "ccf0e5a5-b5d6-00c5-9c6e-6c6c62241bb9",
+						version = 2.1,
+					},
+				},
 			},
 			conditions = 
 			{
@@ -703,6 +722,24 @@ local tbl =
 						version = 3,
 					},
 					inheritedIndex = 2,
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							729,
+							791,
+						},
+						localmapid = 791,
+						name = "Rival Wings",
+						uuid = "5c0666f9-85bf-e22a-ab86-3f12aa3de490",
+						version = 3,
+					},
 				},
 			},
 			displayPath = "Lifecycle",
@@ -1005,6 +1042,202 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal timeout = e.duration * 1000\nlocal drawer = TensorCore.getMoogleDrawer()\n\nif e.aoeID == 9974 then\n    drawer:addTimedCone(timeout, e.x, e.y, e.z, e.aoeLength, math.pi * 2 / 3, e.heading)\nelseif e.aoeID == 9978 then\n    drawer:addTimedCone(timeout, e.x, e.y, e.z, e.aoeLength, math.pi / 2, e.heading)\nelseif e.aoeID == 9980 then\n    drawer:addTimedRect(timeout, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading)\nelse\n    drawer:addTimedCircle(timeout, e.x, e.y, e.z, e.aoeLength)\nend\n\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"51cd6225-2dc8-6c0f-b50b-cd24bf84d7b8",
+								true,
+							},
+							
+							{
+								"ba91dc59-3086-05af-b61a-71d726ea6532",
+								true,
+							},
+							
+							{
+								"539e4562-d643-d2f7-ada3-d9e7116d2b9c",
+								true,
+							},
+						},
+						name = "Draw Enemy Mech AoE",
+						uuid = "fb011c8c-dd71-79ab-bf19-bc16e873df61",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							729,
+							791,
+						},
+						name = "Rival Wings",
+						uuid = "51cd6225-2dc8-6c0f-b50b-cd24bf84d7b8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id = eventArgs.aoeID\nreturn id == 9971 or id == 9974 or id == 9975 or id == 9978 or id == 9980 or id == 9982 or id == 9976 or id == 9972",
+						dequeueIfLuaFalse = true,
+						name = "Mech AoE",
+						uuid = "ba91dc59-3086-05af-b61a-71d726ea6532",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local cid = eventArgs.contentID\nlocal player = TensorCore.mGetPlayer()\nif cid == 6863 or cid == 6864 or cid == 6865 or cid == 6866 then\n    local casterTeam = (cid == 6863 or cid == 6865) and 1 or 2 -- Falcon PvPTeam 1. Raven PvPTeam 2\n    return casterTeam ~= player.pvpteam\nend\n\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nreturn caster == nil or caster.pvpteam ~= player.pvpteam",
+						dequeueIfLuaFalse = true,
+						name = "Enemy Caster",
+						uuid = "539e4562-d643-d2f7-ada3-d9e7116d2b9c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws & UI",
+			eventType = 18,
+			name = "Lj: RW | Draw | Enemy Mech AoEs",
+			uuid = "98cf668d-4ec2-8ff5-beb7-d498a9ff4f85",
+			version = 2,
+		},
+		inheritedIndex = 12,
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local engine = TensorCore.mGetEntity(eventArgs.entityID)\nlocal h = eventArgs.heading\nlocal x, z = engine.pos.x - math.sin(h) * 146, engine.pos.z - math.cos(h) * 146\nTensorCore.getCachedDrawer(0x330000FF, nil, 0x330000FF, 0xFF0000FF, 2):addTimedRect(7500, x, engine.pos.y, z, 154, 6, h, 0, false, false, 0)\n\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"37658ed1-bf4e-5a1e-99cb-da24a50033c3",
+								true,
+							},
+							
+							{
+								"b410d77a-51b4-9e88-84f7-fe659b4b7c20",
+								true,
+							},
+						},
+						name = "Draw Train Arrival",
+						uuid = "bcc58a6c-5cbc-5824-b54d-483d0b83f4d9",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local engine = TensorCore.mGetEntity(eventArgs.entityID)\nlocal h = eventArgs.heading\nlocal x, z = engine.pos.x + math.sin(h) * 10, engine.pos.z + math.cos(h) * 10\nTensorCore.getCachedDrawer(0x330000FF, nil, 0x330000FF, 0xFF0000FF, 2):addTimedRect(7000, x, engine.pos.y, z, 146, 6, h, 0, false, false, 0)\n\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"37658ed1-bf4e-5a1e-99cb-da24a50033c3",
+								true,
+							},
+							
+							{
+								"a5b0a5ae-1a29-84d5-9a14-fc244edbf38b",
+								true,
+							},
+						},
+						name = "Draw Train Departure",
+						uuid = "279d739a-e4a0-5b3a-bb22-405a58dc294b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							791,
+						},
+						name = "Hidden Gorge",
+						uuid = "37658ed1-bf4e-5a1e-99cb-da24a50033c3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 13198,
+						name = "Spell: Train Arrival",
+						uuid = "b410d77a-51b4-9e88-84f7-fe659b4b7c20",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 13199,
+						name = "Spell: Train Departure",
+						uuid = "a5b0a5ae-1a29-84d5-9a14-fc244edbf38b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws & UI",
+			eventType = 2,
+			name = "Lj: RW | Draw | Train CHOO CHOO",
+			uuid = "c34faf36-8552-62f8-8234-39cd8331a859",
+			version = 2,
+		},
+		inheritedIndex = 13,
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
 						actionLua = "local player = TensorCore.mGetPlayer()\nlocal enemies = TensorCore.getEntityGroupList(\"Enemy\")\nlocal drawer = TensorCore.getStaticDrawer(436209407, 1.0)\n\nfor _, enemy in pairs(enemies) do\n    if enemy and enemy.alive and enemy.targetid == player.id then\n        \n        drawer:addLine(\n            enemy.pos.x, enemy.pos.y, enemy.pos.z,\n            player.pos.x, player.pos.y, player.pos.z,\n            3.0, 3.0\n        )\n        \n        drawer:addCircle(enemy.pos.x, enemy.pos.y, enemy.pos.z, 0.25, false)\n    end\nend\n\nself.used = true",
 						conditions = 
 						{
@@ -1042,7 +1275,7 @@ local tbl =
 			uuid = "82396a12-a25a-d0ce-8a9d-85182210f8e5",
 			version = 2,
 		},
-		inheritedIndex = 12,
+		inheritedIndex = 14,
 	},
 	
 	{
@@ -1092,7 +1325,7 @@ local tbl =
 			uuid = "5888e169-4ac7-9972-8eb0-db75099eefba",
 			version = 2,
 		},
-		inheritedIndex = 13,
+		inheritedIndex = 15,
 	},
 	
 	{
@@ -1277,7 +1510,7 @@ local tbl =
 						category = "Self",
 						conditionType = 9,
 						name = "Self: Ranged DPS",
-						partyTargetType = "Ranged Physical DPS",
+						partyTargetType = "Ranged DPS",
 						uuid = "4c7b348d-42fd-8d6e-bd55-49bf4dedda50",
 						version = 3,
 					},
@@ -1371,7 +1604,7 @@ local tbl =
 			uuid = "e3fdc640-4b68-659a-a6b5-63fb14708b84",
 			version = 2,
 		},
-		inheritedIndex = 14,
+		inheritedIndex = 16,
 	},
 	
 	{
@@ -1394,7 +1627,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local drawer = TensorCore.getStaticDrawer(4278190335, 1.5)\ndrawer:addTimedCircleOnEnt(2000, eventArgs.entityID, 15, 0, false, true)\n\nself.used = true",
+						actionLua = "local drawer = TensorCore.getCachedDrawer(0x330000FF, nil, 0x330000FF, 0xFF0000FF, 2)\ndrawer:addTimedCircleOnEnt(2000, eventArgs.entityID, 15, 0, false, true)\n\nself.used = true",
 						conditions = 
 						{
 							
@@ -1481,9 +1714,134 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "data.ljLbDraws = data.ljLbDraws or {}\nlocal state = data.ljLbDraws\nlocal id = eventArgs.entityID\n\nif state[id] then\n    Argus.deleteTimedShape(state[id])\nend\n\nstate[id] = TensorCore.getCachedDrawer(0x400000FF, nil, 0x400000FF, 0xFF0000FF, 2):addTimedCircleOnEnt(4500, id, 6)\n\nself.used = true",
+						actionLua = "data.ljLbDraws = data.ljLbDraws or {}\nlocal state = data.ljLbDraws\nlocal id = eventArgs.entityID\nlocal drawer = TensorCore.getCachedDrawer(0x330000FF, nil, 0x330000FF, 0xFF0000FF, 2)\nlocal x, y, z = eventArgs.castPosX, eventArgs.castPosY, eventArgs.castPosZ\n\n-- 29267 relocates the barrier without resetting its 15s duration\nif eventArgs.spellID == 29267 and state[id] and drawer:updateTimedCircle(state[id], nil, x, y, z) then\n    self.used = true\n    return\nend\n\nif state[id] then\n    Argus.deleteTimedShape(state[id])\nend\n\nstate[id] = drawer:addTimedCircle(15000, x, y, z, 5)\n\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"ac111ba7-0c5c-0187-9f64-822464b46fcc",
+								true,
+							},
+							
+							{
+								"c9eddc35-eb79-bd19-b89d-1bed9df0fd91",
+								true,
+							},
+							
+							{
+								"66c64922-6cfe-c3e8-a4e8-d0e9bfeab4ef",
+								true,
+							},
+							
+							{
+								"ac111ba7-0c5c-0187-9f64-822464b46fcc",
+								true,
+							},
+							
+							{
+								"c9eddc35-eb79-bd19-b89d-1bed9df0fd91",
+								true,
+							},
+							
+							{
+								"ac111ba7-0c5c-0187-9f64-822464b46fcc",
+								true,
+							},
+							
+							{
+								"66c64922-6cfe-c3e8-a4e8-d0e9bfeab4ef",
+								true,
+							},
+						},
+						name = "Draw - Mesotes",
+						uuid = "3baa6b43-8e19-e790-89fc-0276afa269c2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return TensorCore.isPVPMap()",
+						dequeueIfLuaFalse = true,
+						name = "PVP Map",
+						uuid = "ac111ba7-0c5c-0187-9f64-822464b46fcc",
+						version = 3,
+					},
+					inheritedIndex = 1,
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Mesotes",
+						spellIDList = 
+						{
+							29266,
+							29267,
+						},
+						uuid = "c9eddc35-eb79-bd19-b89d-1bed9df0fd91",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.entityID)\n\nreturn ent ~= nil and ent.pvpteam ~= TensorCore.mGetPlayer().pvpteam",
+						dequeueIfLuaFalse = true,
+						name = "Enemy",
+						uuid = "66c64922-6cfe-c3e8-a4e8-d0e9bfeab4ef",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Enemy Limit Breaks",
+			eventType = 2,
+			name = "Lj: PvP | Draw | Mesotes",
+			uuid = "c2b7b031-1adb-a6a6-ae7e-2e6d468d0233",
+			version = 2,
+		},
+		inheritedIndex = 19,
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.ljLbDraws = data.ljLbDraws or {}\nlocal state = data.ljLbDraws\nlocal id = eventArgs.entityID\n\nif state[id] then\n    Argus.deleteTimedShape(state[id])\nend\n\nstate[id] = TensorCore.getCachedDrawer(0x330000FF, nil, 0x330000FF, 0xFF0000FF, 2):addTimedCircleOnEnt(4500, id, 6)\n\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"da1c9c63-4d72-755b-b34a-81be3089d05f",
+								true,
+							},
+							
+							{
+								"37da88f4-20a6-6bc3-a0e8-571eadaa0d3c",
+								true,
+							},
+							
+							{
+								"a139557f-b27d-986c-b76d-253924899bf0",
+								true,
+							},
 							
 							{
 								"da1c9c63-4d72-755b-b34a-81be3089d05f",
@@ -1570,102 +1928,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "data.ljLbDraws = data.ljLbDraws or {}\nlocal state = data.ljLbDraws\nlocal id = eventArgs.entityID\nlocal drawer = TensorCore.getCachedDrawer(0x400000FF, nil, 0x400000FF, 0xFF0000FF, 2)\nlocal x, y, z = eventArgs.castPosX, eventArgs.castPosY, eventArgs.castPosZ\n\n-- 29267 relocates the barrier without resetting its 15s duration\nif eventArgs.spellID == 29267 and state[id] and drawer:updateTimedCircle(state[id], nil, x, y, z) then\n    self.used = true\n    return\nend\n\nif state[id] then\n    Argus.deleteTimedShape(state[id])\nend\n\nstate[id] = drawer:addTimedCircle(15000, x, y, z, 5)\n\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"ac111ba7-0c5c-0187-9f64-822464b46fcc",
-								true,
-							},
-							
-							{
-								"c9eddc35-eb79-bd19-b89d-1bed9df0fd91",
-								true,
-							},
-							
-							{
-								"ac111ba7-0c5c-0187-9f64-822464b46fcc",
-								true,
-							},
-							
-							{
-								"66c64922-6cfe-c3e8-a4e8-d0e9bfeab4ef",
-								true,
-							},
-						},
-						name = "Draw - Mesotes",
-						uuid = "3baa6b43-8e19-e790-89fc-0276afa269c2",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "return TensorCore.isPVPMap()",
-						dequeueIfLuaFalse = true,
-						name = "PVP Map",
-						uuid = "ac111ba7-0c5c-0187-9f64-822464b46fcc",
-						version = 3,
-					},
-					inheritedIndex = 1,
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						eventArgOptionType = 3,
-						eventArgType = 2,
-						name = "Mesotes",
-						spellIDList = 
-						{
-							29266,
-							29267,
-						},
-						uuid = "c9eddc35-eb79-bd19-b89d-1bed9df0fd91",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.entityID)\n\nreturn ent ~= nil and ent.pvpteam ~= TensorCore.mGetPlayer().pvpteam",
-						dequeueIfLuaFalse = true,
-						name = "Enemy",
-						uuid = "66c64922-6cfe-c3e8-a4e8-d0e9bfeab4ef",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Enemy Limit Breaks",
-			eventType = 2,
-			name = "Lj: PvP | Draw | Mesotes",
-			uuid = "c2b7b031-1adb-a6a6-ae7e-2e6d468d0233",
-			version = 2,
-		},
-		inheritedIndex = 18,
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "TensorCore.getCachedDrawer(0x400000FF, nil, 0x400000FF, 0xFF0000FF, 2):addTimedCircleOnEnt(3000, eventArgs.entityID, 15)\n\nself.used = true",
+						actionLua = "TensorCore.getCachedDrawer(0x330000FF, nil, 0x330000FF, 0xFF0000FF, 2):addTimedCircleOnEnt(3000, eventArgs.entityID, 15)\n\nself.used = true",
 						conditions = 
 						{
 							
@@ -1774,12 +2037,42 @@ local tbl =
 							},
 							
 							{
+								"0a9a9b80-b2fe-48c4-8fb5-4e6644d19449",
+								true,
+							},
+							
+							{
 								"8ed7ada0-02ac-6db7-9865-f2bc2bc8812f",
 								true,
 							},
 							
 							{
-								"9958f1fc-8cde-dcdb-b209-e921682a4452",
+								"b3c626b9-b3b5-7fb5-a674-7527b4180cce",
+								true,
+							},
+							
+							{
+								"85afd386-c483-5ef5-af5c-38c3daa07c57",
+								false,
+							},
+							
+							{
+								"98713046-bee7-6709-9d5f-ab10a5ff8772",
+								true,
+							},
+							
+							{
+								"49c5c323-ea4f-95fa-9da9-99273e6c5828",
+								true,
+							},
+							
+							{
+								"00bf10ee-435c-a2e8-aa70-61cb7f9173da",
+								true,
+							},
+							
+							{
+								"8ed7ada0-02ac-6db7-9865-f2bc2bc8812f",
 								true,
 							},
 							
@@ -1824,12 +2117,37 @@ local tbl =
 							},
 							
 							{
+								"0a9a9b80-b2fe-48c4-8fb5-4e6644d19449",
+								true,
+							},
+							
+							{
 								"93661930-7e95-f135-ae32-729ef95cf4f7",
 								true,
 							},
 							
 							{
-								"9958f1fc-8cde-dcdb-b209-e921682a4452",
+								"7e8e689a-d0b2-931c-b53f-03269b7ccfa2",
+								false,
+							},
+							
+							{
+								"98713046-bee7-6709-9d5f-ab10a5ff8772",
+								true,
+							},
+							
+							{
+								"49c5c323-ea4f-95fa-9da9-99273e6c5828",
+								true,
+							},
+							
+							{
+								"00bf10ee-435c-a2e8-aa70-61cb7f9173da",
+								true,
+							},
+							
+							{
+								"93661930-7e95-f135-ae32-729ef95cf4f7",
 								true,
 							},
 							
@@ -1883,10 +2201,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if eventArgs.aoeID == 9974 then\n    local player = TensorCore.mGetPlayer()  \n    local dist = TensorCore.getDistance2d(eventArgs, player.pos)\n    if dist <= eventArgs.aoeLength then\n        local headingToPlayer = TensorCore.getHeadingToTarget(eventArgs, player.pos)\n        local angleDiff = math.abs(headingToPlayer - eventArgs.heading)\n        if angleDiff > math.pi then\n            angleDiff = (math.pi * 2) - angleDiff\n        end\n\n        -- A 120-degree cone means 60 degrees (math.pi / 3) on either side\n        return angleDiff <= (math.pi / 3)\n    end\nend\n\nreturn false",
+						conditionLua = "local caster = TensorCore.mGetEntity(eventArgs.entityID)\nreturn caster == nil or caster.pvpteam ~= TensorCore.mGetPlayer().pvpteam",
 						dequeueIfLuaFalse = true,
-						name = "Laser X Sword",
-						uuid = "8ed7ada0-02ac-6db7-9865-f2bc2bc8812f",
+						name = "Enemy Caster",
+						uuid = "0a9a9b80-b2fe-48c4-8fb5-4e6644d19449",
 						version = 3,
 					},
 					inheritedIndex = 3,
@@ -1896,10 +2214,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if eventArgs.aoeID == 9978 then\n    local player = TensorCore.mGetPlayer()\n    local dist = TensorCore.getDistance2d(eventArgs, player.pos)\n    if dist <= eventArgs.aoeLength then\n        local headingToPlayer = TensorCore.getHeadingToTarget(eventArgs, player.pos)\n        local angleDiff = math.abs(headingToPlayer - eventArgs.heading)\n        if angleDiff > math.pi then\n            angleDiff = (math.pi * 2) - angleDiff\n        end\n\n        -- A 90-degree cone means 45 degrees (math.pi / 4) on either side\n        return angleDiff <= (math.pi / 4)\n    end\nend\n\nreturn false",
+						conditionLua = "if eventArgs.aoeID == 9974 then\n    local player = TensorCore.mGetPlayer()\n    local dist = TensorCore.getDistance2d(eventArgs, player.pos)\n    if dist <= eventArgs.aoeLength then\n        local headingToPlayer = TensorCore.getHeadingToTarget(eventArgs, player.pos)\n        local angleDiff = math.abs((headingToPlayer - eventArgs.heading + math.pi) % (math.pi * 2) - math.pi)\n\n        -- A 120-degree cone means 60 degrees (math.pi / 3) on either side\n        return angleDiff <= (math.pi / 3)\n    end\nend\n\nreturn false",
 						dequeueIfLuaFalse = true,
-						name = "Flarethrower",
-						uuid = "93661930-7e95-f135-ae32-729ef95cf4f7",
+						name = "Laser X Sword",
+						uuid = "8ed7ada0-02ac-6db7-9865-f2bc2bc8812f",
 						version = 3,
 					},
 					inheritedIndex = 4,
@@ -1909,10 +2227,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "return TensorCore.Avoidance.inAnyAOE(TensorCore.mGetPlayer().pos.x, TensorCore.mGetPlayer().pos.y, TensorCore.mGetPlayer().pos.z)",
+						conditionLua = "if eventArgs.aoeID == 9978 then\n    local player = TensorCore.mGetPlayer()\n    local dist = TensorCore.getDistance2d(eventArgs, player.pos)\n    if dist <= eventArgs.aoeLength then\n        local headingToPlayer = TensorCore.getHeadingToTarget(eventArgs, player.pos)\n        local angleDiff = math.abs((headingToPlayer - eventArgs.heading + math.pi) % (math.pi * 2) - math.pi)\n\n        -- A 90-degree cone means 45 degrees (math.pi / 4) on either side\n        return angleDiff <= (math.pi / 4)\n    end\nend\n\nreturn false",
 						dequeueIfLuaFalse = true,
-						name = "In AoE",
-						uuid = "9958f1fc-8cde-dcdb-b209-e921682a4452",
+						name = "Flarethrower",
+						uuid = "93661930-7e95-f135-ae32-729ef95cf4f7",
 						version = 3,
 					},
 					inheritedIndex = 5,
@@ -1921,14 +2239,13 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Self",
-						comparator = 2,
-						conditionType = 2,
-						hpValue = 99,
-						name = "Self: HP <= 99%",
-						uuid = "b3c626b9-b3b5-7fb5-a674-7527b4180cce",
+						category = "Lua",
+						conditionLua = "local runSpeed = 6\nlocal reactionTime = 0.75\n\nlocal player = TensorCore.mGetPlayer()\nif TensorCore.hasAnyBuff(player.id, 1343, 1344, 1345, 1348, 3219) then\n    return false\nend\n\nlocal dist = TensorCore.getDistance2d(eventArgs, player.pos)\nlocal headingToPlayer = TensorCore.getHeadingToTarget(eventArgs, player.pos)\nlocal angleDiff = math.abs((headingToPlayer - eventArgs.heading + math.pi) % (math.pi * 2) - math.pi)\nlocal sideExit = dist * math.sin(math.max(0, math.pi / 4 - angleDiff))\nlocal exitDistance = math.min(eventArgs.aoeLength - dist, sideExit) + player.hitradius\nlocal speed = math.max(TensorCore.getEntitySpeed(player), runSpeed)\n\nreturn exitDistance <= speed * (eventArgs.duration - reactionTime)",
+						name = "Flarethrower: Can Walk Out",
+						uuid = "7e8e689a-d0b2-931c-b53f-03269b7ccfa2",
 						version = 3,
 					},
+					inheritedIndex = 6,
 				},
 				
 				{
@@ -1942,6 +2259,19 @@ local tbl =
 						version = 3,
 					},
 					inheritedIndex = 7,
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						comparator = 2,
+						conditionType = 2,
+						hpValue = 99,
+						name = "Self: HP <= 99%",
+						uuid = "b3c626b9-b3b5-7fb5-a674-7527b4180cce",
+						version = 3,
+					},
 				},
 				
 				{
@@ -1962,7 +2292,7 @@ local tbl =
 			uuid = "777258da-b427-f2e9-9cdf-6cf8ad56ecee",
 			version = 2,
 		},
-		inheritedIndex = 21,
+		inheritedIndex = 23,
 	},
 	
 	{
@@ -2162,7 +2492,7 @@ local tbl =
 						category = "Self",
 						conditionType = 9,
 						name = "Self: Ranged DPS",
-						partyTargetType = "Ranged Physical DPS",
+						partyTargetType = "Ranged DPS",
 						uuid = "d42e2294-dca7-4999-a536-ad2168a82562",
 						version = 3,
 					},
@@ -2350,7 +2680,7 @@ local tbl =
 			uuid = "d27f6f56-9a8a-455c-89a6-0adaa21e0a86",
 			version = 2,
 		},
-		inheritedIndex = 22,
+		inheritedIndex = 24,
 	},
 	
 	{
@@ -2523,7 +2853,7 @@ local tbl =
 						category = "Self",
 						conditionType = 9,
 						name = "Self: Ranged DPS",
-						partyTargetType = "Ranged Physical DPS",
+						partyTargetType = "Ranged DPS",
 						uuid = "d42e2294-dca7-4999-a536-ad2168a82562",
 						version = 3,
 					},
@@ -2701,7 +3031,7 @@ local tbl =
 			uuid = "0ec88ca0-cdf4-d740-bb3d-e1df624ccaaf",
 			version = 2,
 		},
-		inheritedIndex = 23,
+		inheritedIndex = 25,
 	},
 	
 	{
@@ -2955,7 +3285,7 @@ local tbl =
 						category = "Self",
 						conditionType = 9,
 						name = "Self: Ranged DPS",
-						partyTargetType = "Ranged Physical DPS",
+						partyTargetType = "Ranged DPS",
 						uuid = "60f06f68-4c61-ef51-8857-3f7ac8f62357",
 						version = 3,
 					},
@@ -3114,7 +3444,7 @@ local tbl =
 			uuid = "374bd26d-c4ea-e88e-a601-1da2cb34a2b6",
 			version = 2,
 		},
-		inheritedIndex = 24,
+		inheritedIndex = 26,
 	},
 	
 	{
@@ -3296,7 +3626,7 @@ local tbl =
 						category = "Self",
 						conditionType = 9,
 						name = "Self: Ranged DPS",
-						partyTargetType = "Ranged Physical DPS",
+						partyTargetType = "Ranged DPS",
 						uuid = "a5fb294d-aeb6-cb8f-bbfd-8d166f15806b",
 						version = 3,
 					},
@@ -3455,7 +3785,7 @@ local tbl =
 			uuid = "7f97e235-ee9c-a9f7-a2eb-c7a50050e8b3",
 			version = 2,
 		},
-		inheritedIndex = 25,
+		inheritedIndex = 27,
 	},
 	
 	{
@@ -3917,10 +4247,11 @@ local tbl =
 			},
 			displayPath = "Combat",
 			name = "Lj: PvP | Role Buffs",
+			timeout = 1,
 			uuid = "15c3c3d6-66cc-96ef-95fe-a850d6bcdfc7",
 			version = 2,
 		},
-		inheritedIndex = 26,
+		inheritedIndex = 28,
 	},
 	
 	{
@@ -4187,7 +4518,7 @@ local tbl =
 			uuid = "5cc6f157-e779-1ea1-a6e5-8f03e85ae32e",
 			version = 2,
 		},
-		inheritedIndex = 29,
+		inheritedIndex = 31,
 	},
 	
 	{
@@ -4295,7 +4626,7 @@ local tbl =
 			uuid = "fe8ed107-b88b-c1f2-92af-77543837550e",
 			version = 2,
 		},
-		inheritedIndex = 30,
+		inheritedIndex = 32,
 	},
 	
 	{
@@ -4398,7 +4729,7 @@ local tbl =
 			uuid = "57d43549-0906-9a6e-9c34-555e2e79e0b2",
 			version = 2,
 		},
-		inheritedIndex = 31,
+		inheritedIndex = 33,
 	},
 	
 	{
@@ -4650,7 +4981,7 @@ local tbl =
 			uuid = "ad452ec0-37a5-82ab-ad7b-de7c801d86b6",
 			version = 2,
 		},
-		inheritedIndex = 33,
+		inheritedIndex = 35,
 	},
 	
 	{
@@ -5104,7 +5435,7 @@ local tbl =
 			uuid = "86bcef7b-50e5-082f-971d-d5c3fd7d03ee",
 			version = 2,
 		},
-		inheritedIndex = 34,
+		inheritedIndex = 36,
 	},
 	
 	{
@@ -5296,7 +5627,7 @@ local tbl =
 			uuid = "97c161b8-82c2-a45a-a192-1955d8a9ce3c",
 			version = 2,
 		},
-		inheritedIndex = 35,
+		inheritedIndex = 37,
 	},
 	
 	{
@@ -5390,13 +5721,13 @@ local tbl =
 			},
 			displayPath = "Data & Helpers",
 			eventType = 11,
-			name = "LJ: CC | Data | Get Participants",
+			name = "Lj: CC | Data | Get Participants",
 			throttleTime = 32000,
 			timeout = 45,
 			uuid = "38266338-193d-d0be-a961-cf2abda5c7fb",
 			version = 2,
 		},
-		inheritedIndex = 37,
+		inheritedIndex = 39,
 	},
 	
 	{
@@ -5583,7 +5914,7 @@ local tbl =
 			uuid = "465292e4-8338-277d-ad48-c44adfe7cbe0",
 			version = 2,
 		},
-		inheritedIndex = 38,
+		inheritedIndex = 40,
 	},
 	
 	{
@@ -5710,7 +6041,7 @@ local tbl =
 			uuid = "652fe8d9-229a-e0fc-83eb-858b670aa321",
 			version = 2,
 		},
-		inheritedIndex = 39,
+		inheritedIndex = 41,
 	},
 	
 	{
@@ -5939,7 +6270,7 @@ local tbl =
 			uuid = "91ea61f5-efab-eead-b737-4e21468f7710",
 			version = 2,
 		},
-		inheritedIndex = 40,
+		inheritedIndex = 42,
 	}, 
 	inheritedProfiles = 
 	{
