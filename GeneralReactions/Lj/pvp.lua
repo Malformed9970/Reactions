@@ -49,6 +49,16 @@ local tbl =
 										true,
 									},
 								},
+								
+								{
+									position = 1,
+									type = "add",
+									value = 
+									{
+										"61daf165-9495-5a04-9d09-b0cf6775316e",
+										true,
+									},
+								},
 							},
 							gVar = "ACR_TensorMagnum3_CD",
 						},
@@ -76,6 +86,16 @@ local tbl =
 									value = 
 									{
 										"2cf5ca6d-301b-bc4c-be48-2d468a57bf3f",
+										true,
+									},
+								},
+								
+								{
+									position = 1,
+									type = "add",
+									value = 
+									{
+										"61daf165-9495-5a04-9d09-b0cf6775316e",
 										true,
 									},
 								},
@@ -109,6 +129,16 @@ local tbl =
 										true,
 									},
 								},
+								
+								{
+									position = 1,
+									type = "add",
+									value = 
+									{
+										"61daf165-9495-5a04-9d09-b0cf6775316e",
+										true,
+									},
+								},
 							},
 							gVar = "ACR_TensorMagnum3_CD",
 						},
@@ -136,6 +166,16 @@ local tbl =
 									value = 
 									{
 										"9eb48b04-f16d-8f0e-a85f-9778bd7f2680",
+										true,
+									},
+								},
+								
+								{
+									position = 1,
+									type = "add",
+									value = 
+									{
+										"61daf165-9495-5a04-9d09-b0cf6775316e",
 										true,
 									},
 								},
@@ -169,6 +209,16 @@ local tbl =
 										true,
 									},
 								},
+								
+								{
+									position = 1,
+									type = "add",
+									value = 
+									{
+										"61daf165-9495-5a04-9d09-b0cf6775316e",
+										true,
+									},
+								},
 							},
 							gVar = "ACR_TensorMagnum3_CD",
 						},
@@ -177,6 +227,24 @@ local tbl =
 			},
 			conditions = 
 			{
+				
+				{
+					position = 1,
+					type = "add",
+					value = 
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return TensorCore.isPVPMap()",
+							dequeueIfLuaFalse = true,
+							name = "PVP Map",
+							uuid = "61daf165-9495-5a04-9d09-b0cf6775316e",
+							version = 3,
+						},
+						inheritedIndex = 1,
+					},
+				},
 				
 				{
 					type = "add",
@@ -303,6 +371,16 @@ local tbl =
 										true,
 									},
 								},
+								
+								{
+									position = 1,
+									type = "add",
+									value = 
+									{
+										"8542caf5-400d-6515-9d31-10eecc0b76be",
+										true,
+									},
+								},
 							},
 							gVar = "ACR_TensorMagnum3_CD",
 						},
@@ -330,6 +408,16 @@ local tbl =
 									value = 
 									{
 										"cdb4aeda-ba52-bb33-b508-2fcecf35c7de",
+										true,
+									},
+								},
+								
+								{
+									position = 1,
+									type = "add",
+									value = 
+									{
+										"8542caf5-400d-6515-9d31-10eecc0b76be",
 										true,
 									},
 								},
@@ -363,6 +451,16 @@ local tbl =
 										true,
 									},
 								},
+								
+								{
+									position = 1,
+									type = "add",
+									value = 
+									{
+										"8542caf5-400d-6515-9d31-10eecc0b76be",
+										true,
+									},
+								},
 							},
 							gVar = "ACR_TensorMagnum3_CD",
 						},
@@ -390,6 +488,16 @@ local tbl =
 									value = 
 									{
 										"87f7196a-8caf-da13-b0b6-5e0f03ca7b09",
+										true,
+									},
+								},
+								
+								{
+									position = 1,
+									type = "add",
+									value = 
+									{
+										"8542caf5-400d-6515-9d31-10eecc0b76be",
 										true,
 									},
 								},
@@ -423,6 +531,16 @@ local tbl =
 										true,
 									},
 								},
+								
+								{
+									position = 1,
+									type = "add",
+									value = 
+									{
+										"8542caf5-400d-6515-9d31-10eecc0b76be",
+										true,
+									},
+								},
 							},
 							gVar = "ACR_TensorMagnum3_CD",
 						},
@@ -453,6 +571,16 @@ local tbl =
 										true,
 									},
 								},
+								
+								{
+									position = 1,
+									type = "add",
+									value = 
+									{
+										"8542caf5-400d-6515-9d31-10eecc0b76be",
+										true,
+									},
+								},
 							},
 							gVar = "ACR_TensorMagnum3_CD",
 						},
@@ -461,6 +589,24 @@ local tbl =
 			},
 			conditions = 
 			{
+				
+				{
+					position = 1,
+					type = "add",
+					value = 
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return TensorCore.isPVPMap()",
+							dequeueIfLuaFalse = true,
+							name = "PVP Map",
+							uuid = "8542caf5-400d-6515-9d31-10eecc0b76be",
+							version = 3,
+						},
+						inheritedIndex = 1,
+					},
+				},
 				
 				{
 					type = "add",
@@ -497,23 +643,6 @@ local tbl =
 				},
 				
 				{
-					type = "add",
-					value = 
-					{
-						data = 
-						{
-							category = "Self",
-							conditionType = 13,
-							dequeueIfLuaFalse = true,
-							jobValue = "DRAGOON",
-							name = "Self: DRG",
-							uuid = "78a47d0a-f16d-b87d-aefa-47ed9bc87864",
-							version = 3,
-						},
-					},
-				},
-				
-				{
 					position = 8,
 					type = "add",
 					value = 
@@ -529,6 +658,23 @@ local tbl =
 							version = 3,
 						},
 						inheritedIndex = 8,
+					},
+				},
+				
+				{
+					type = "add",
+					value = 
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 13,
+							dequeueIfLuaFalse = true,
+							jobValue = "DRAGOON",
+							name = "Self: DRG",
+							uuid = "78a47d0a-f16d-b87d-aefa-47ed9bc87864",
+							version = 3,
+						},
 					},
 				},
 				
@@ -1414,6 +1560,11 @@ local tbl =
 						{
 							
 							{
+								"32454d08-b746-c2ae-8ccd-ea1691ffefca",
+								true,
+							},
+							
+							{
 								"99b1ce8c-93f7-37fd-b29c-5db185f4127b",
 								false,
 							},
@@ -1576,11 +1727,6 @@ local tbl =
 						category = "Filter",
 						conditions = 
 						{
-							
-							{
-								"32454d08-b746-c2ae-8ccd-ea1691ffefca",
-								true,
-							},
 							
 							{
 								"363d1656-11d0-8a6f-9b64-7c676743d496",
