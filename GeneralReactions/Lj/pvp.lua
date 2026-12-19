@@ -917,7 +917,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "if ljCCData.PartyLocked == nil then ljCCData.PartyLocked = true end\nif ljCCData.EnemyLocked == nil then ljCCData.EnemyLocked = true end\n\n-- Grab the live data to check ranges and target connections\nlocal liveParty = TensorCore.getEntityGroupList(\"Party\") or {}\nlocal liveEnemies = TensorCore.getEntityGroupList(\"Enemy\") or {}\n\n-- === Configuration ===\nlocal barWidth = 65\nlocal barHeight = 52\nlocal maxTargets = 5\nlocal textYOffset = 12 \n-- =====================\n\nlocal function renderListWithButtons(listData, liveAllies, liveOpponents, listIdPrefix, canTarget)\n    for i, entData in ipairs(listData) do\n        local targetingCount = 0\n        local isAliveAndInRange = false\n        \n        -- Verify if the cached entity is currently within entity range and alive\n        for _, curEnt in pairs(liveAllies) do\n            if curEnt.id == entData.id and curEnt.alive then\n                isAliveAndInRange = true\n                break\n            end\n        end\n        \n        if isAliveAndInRange then\n            for _, opp in pairs(liveOpponents) do\n                if opp.alive and opp.targetid == entData.id then\n                    targetingCount = targetingCount + 1\n                end\n            end\n        end\n\n        GUI:PushID(listIdPrefix .. tostring(entData.id))\n        GUI:BeginGroup()\n        \n        local startY = GUI:GetCursorPosY()\n        \n        -- Up Button\n        if GUI:Button(\"^\", 20, barHeight) then\n            if i > 1 then\n                local movedItem = table.remove(listData, i)\n                table.insert(listData, i - 1, movedItem)\n            end\n        end\n        \n        GUI:SameLine()\n        \n        -- Down Button\n        if GUI:Button(\"v\", 20, barHeight) then\n            if i < #listData then\n                local movedItem = table.remove(listData, i)\n                table.insert(listData, i + 1, movedItem)\n            end\n        end\n        \n        GUI:SameLine()\n        \n        GUI:SetCursorPosY(startY + textYOffset)\n        GUI:Text(entData.name)\n        \n        -- Make the Job Name clickable if allowed\n        if canTarget and GUI:IsItemHovered() then\n            GUI:SetMouseCursor(GUI.MouseCursor_Hand)\n            if GUI:IsItemClicked() then\n                TensorCore.mGetPlayer():SetTarget(entData.id)\n            end\n        end\n        \n        -- Reset Y position back to the top for the progress bar\n        GUI:SameLine(85)\n        GUI:SetCursorPosY(startY)\n        \n        -- Color logic based on threat level\n        if targetingCount >= 3 then\n            GUI:PushStyleColor(GUI.Col_PlotHistogram, 1, 0.2, 0.2, 1) -- Red\n        elseif targetingCount > 0 then\n            GUI:PushStyleColor(GUI.Col_PlotHistogram, 1, 1, 0.2, 1) -- Yellow\n        else\n            GUI:PushStyleColor(GUI.Col_PlotHistogram, 0.5, 0.5, 0.5, 1) -- Grey\n        end\n        \n        local fraction = math.min(1.0, targetingCount / maxTargets)\n        GUI:ProgressBar(fraction, barWidth, barHeight, tostring(targetingCount))\n        \n        -- Make the Progress Bar clickable if allowed\n        if canTarget and GUI:IsItemHovered() then\n            GUI:SetMouseCursor(GUI.MouseCursor_Hand)\n            if GUI:IsItemClicked() then\n                TensorCore.mGetPlayer():SetTarget(entData.id)\n            end\n        end\n        \n        GUI:PopStyleColor()\n        GUI:EndGroup()\n        GUI:PopID()\n    end\nend\n\n-- Determine Window Flags for Party\nlocal partyFlags = GUI.WindowFlags_AlwaysAutoResize\nif ljCCData.PartyLocked then\n    partyFlags = partyFlags + GUI.WindowFlags_NoMove\nend\n\n-- Draw the persistent Party Window (Targeting disabled)\nGUI:Begin(\"Party Targets\", nil, partyFlags)\nif ljCCData.Party then\n    renderListWithButtons(ljCCData.Party, liveParty, liveEnemies, \"Party_\", false)\nend\nGUI:Separator()\nljCCData.PartyLocked = GUI:Checkbox(\"Lock Window\", ljCCData.PartyLocked)\nGUI:End()\n\n-- Determine Window Flags for Enemy\nlocal enemyFlags = GUI.WindowFlags_AlwaysAutoResize\nif ljCCData.EnemyLocked then\n    enemyFlags = enemyFlags + GUI.WindowFlags_NoMove\nend\n\n-- Draw the persistent Enemy Window (Targeting enabled)\nGUI:Begin(\"Enemy Targets\", nil, enemyFlags)\nif ljCCData.Enemy then\n    renderListWithButtons(ljCCData.Enemy, liveEnemies, liveParty, \"Enemy_\", true)\nend\nGUI:Separator()\nljCCData.EnemyLocked = GUI:Checkbox(\"Lock Window\", ljCCData.EnemyLocked)\nGUI:End()\n\nself.used = true",
+						actionLua = "local st = gLj_CCTargetCounter\nif st == nil or st.version ~= 2 then\n    -- === Configuration ===\n    local barWidth = 65\n    local barHeight = 52\n    local maxTargets = 5\n    local textYOffset = 12\n    -- =====================\n\n    local partyAlive = {}\n    local enemyAlive = {}\n    local partyCounts = {}\n    local enemyCounts = {}\n\n    local function clearTable(t)\n        for k in pairs(t) do\n            t[k] = nil\n        end\n    end\n\n    local function renderList(listData, aliveMap, countMap, canTarget, player)\n        local swapIdx = nil\n        local swapDir = 0\n\n        for i = 1, #listData do\n            local entData = listData[i]\n            local id = entData.id\n            local targetingCount = aliveMap[id] and (countMap[id] or 0) or 0\n\n            GUI:PushID(entData.pushId)\n            GUI:BeginGroup()\n\n            local startY = GUI:GetCursorPosY()\n\n            -- Up Button\n            if GUI:Button(\"^\", 20, barHeight) and i > 1 then\n                swapIdx = i\n                swapDir = -1\n            end\n\n            GUI:SameLine()\n\n            -- Down Button\n            if GUI:Button(\"v\", 20, barHeight) and i < #listData then\n                swapIdx = i\n                swapDir = 1\n            end\n\n            GUI:SameLine()\n\n            GUI:SetCursorPosY(startY + textYOffset)\n            GUI:Text(entData.name)\n\n            -- Make the Job Name clickable if allowed\n            if canTarget and GUI:IsItemHovered() then\n                GUI:SetMouseCursor(GUI.MouseCursor_Hand)\n                if GUI:IsItemClicked() then\n                    player:SetTarget(id)\n                end\n            end\n\n            -- Reset Y position back to the top for the progress bar\n            GUI:SameLine(85)\n            GUI:SetCursorPosY(startY)\n\n            -- Color logic based on threat level\n            if targetingCount >= 3 then\n                GUI:PushStyleColor(GUI.Col_PlotHistogram, 1, 0.2, 0.2, 1) -- Red\n            elseif targetingCount > 0 then\n                GUI:PushStyleColor(GUI.Col_PlotHistogram, 1, 1, 0.2, 1) -- Yellow\n            else\n                GUI:PushStyleColor(GUI.Col_PlotHistogram, 0.5, 0.5, 0.5, 1) -- Grey\n            end\n\n            local fraction = targetingCount / maxTargets\n            if fraction > 1.0 then fraction = 1.0 end\n            GUI:ProgressBar(fraction, barWidth, barHeight, tostring(targetingCount))\n\n            -- Make the Progress Bar clickable if allowed\n            if canTarget and GUI:IsItemHovered() then\n                GUI:SetMouseCursor(GUI.MouseCursor_Hand)\n                if GUI:IsItemClicked() then\n                    player:SetTarget(id)\n                end\n            end\n\n            GUI:PopStyleColor()\n            GUI:EndGroup()\n            GUI:PopID()\n        end\n\n        -- Apply deferred reorder after iteration so rows aren't skipped or double-drawn\n        if swapIdx then\n            local dst = swapIdx + swapDir\n            listData[swapIdx], listData[dst] = listData[dst], listData[swapIdx]\n        end\n    end\n\n    st = {\n        version = 2,\n        partyAlive = partyAlive,\n        enemyAlive = enemyAlive,\n        partyCounts = partyCounts,\n        enemyCounts = enemyCounts,\n        clearTable = clearTable,\n        renderList = renderList,\n    }\n    gLj_CCTargetCounter = st\nend\n\nif ljCCData.PartyLocked == nil then ljCCData.PartyLocked = true end\nif ljCCData.EnemyLocked == nil then ljCCData.EnemyLocked = true end\n\n-- Grab the live data to check ranges and target connections\nlocal liveParty = TensorCore.getEntityGroupList(\"Party\")\nlocal liveEnemies = TensorCore.getEntityGroupList(\"Enemy\")\n\nlocal partyAlive = st.partyAlive\nlocal enemyAlive = st.enemyAlive\nlocal partyCounts = st.partyCounts\nlocal enemyCounts = st.enemyCounts\nst.clearTable(partyAlive)\nst.clearTable(enemyAlive)\nst.clearTable(partyCounts)\nst.clearTable(enemyCounts)\n\nif liveParty then\n    for _, ent in pairs(liveParty) do\n        if ent.alive then\n            partyAlive[ent.id] = true\n            local tid = ent.targetid\n            if tid and tid > 0 then\n                enemyCounts[tid] = (enemyCounts[tid] or 0) + 1\n            end\n        end\n    end\nend\n\nif liveEnemies then\n    for _, ent in pairs(liveEnemies) do\n        if ent.alive then\n            enemyAlive[ent.id] = true\n            local tid = ent.targetid\n            if tid and tid > 0 then\n                partyCounts[tid] = (partyCounts[tid] or 0) + 1\n            end\n        end\n    end\nend\n\nlocal player = TensorCore.mGetPlayer()\n\n-- Determine Window Flags for Party\nlocal partyFlags = GUI.WindowFlags_AlwaysAutoResize\nif ljCCData.PartyLocked then\n    partyFlags = partyFlags + GUI.WindowFlags_NoMove\nend\n\n-- Draw the persistent Party Window (Targeting disabled)\nGUI:Begin(\"Party Targets\", nil, partyFlags)\nst.renderList(ljCCData.Party, partyAlive, partyCounts, false, player)\nGUI:Separator()\nljCCData.PartyLocked = GUI:Checkbox(\"Lock Window\", ljCCData.PartyLocked)\nGUI:End()\n\n-- Determine Window Flags for Enemy\nlocal enemyFlags = GUI.WindowFlags_AlwaysAutoResize\nif ljCCData.EnemyLocked then\n    enemyFlags = enemyFlags + GUI.WindowFlags_NoMove\nend\n\n-- Draw the persistent Enemy Window (Targeting enabled)\nGUI:Begin(\"Enemy Targets\", nil, enemyFlags)\nst.renderList(ljCCData.Enemy, enemyAlive, enemyCounts, true, player)\nGUI:Separator()\nljCCData.EnemyLocked = GUI:Checkbox(\"Lock Window\", ljCCData.EnemyLocked)\nGUI:End()\n\nself.used = true",
 						conditions = 
 						{
 							
@@ -1494,6 +1494,26 @@ local tbl =
 							},
 							
 							{
+								"ea280700-a1ea-0dca-9480-4eec4ebb6ffa",
+								true,
+							},
+							
+							{
+								"363d1656-11d0-8a6f-9b64-7c676743d496",
+								true,
+							},
+							
+							{
+								"4acb8fa5-fb8d-92df-a349-65aa9c454c18",
+								true,
+							},
+							
+							{
+								"32454d08-b746-c2ae-8ccd-ea1691ffefca",
+								true,
+							},
+							
+							{
 								"363d1656-11d0-8a6f-9b64-7c676743d496",
 								true,
 							},
@@ -1523,6 +1543,26 @@ local tbl =
 						actionLua = "ljMaxRangeDraw = ljMaxRangeDraw or {}\nlocal state = ljMaxRangeDraw\nlocal radius = 25\n\nif state.radius ~= radius then\n    if state.uuid then\n        Argus.deleteTimedShape(state.uuid)\n    end\n\n    local player = TensorCore.mGetPlayer()\n    local drawer = TensorCore.getCachedDrawer(0, nil, 0, 4278190335, 2)\n    state.uuid = drawer:addTimedCircleOnEnt(1800000, player.id, radius, 0, false, true, Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n    state.radius = radius\nend\n\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"32454d08-b746-c2ae-8ccd-ea1691ffefca",
+								true,
+							},
+							
+							{
+								"ea280700-a1ea-0dca-9480-4eec4ebb6ffa",
+								true,
+							},
+							
+							{
+								"363d1656-11d0-8a6f-9b64-7c676743d496",
+								true,
+							},
+							
+							{
+								"431108f2-c9fe-141a-a280-298599203c75",
+								true,
+							},
 							
 							{
 								"32454d08-b746-c2ae-8ccd-ea1691ffefca",
@@ -1560,13 +1600,13 @@ local tbl =
 						{
 							
 							{
-								"32454d08-b746-c2ae-8ccd-ea1691ffefca",
-								true,
+								"ea280700-a1ea-0dca-9480-4eec4ebb6ffa",
+								false,
 							},
 							
 							{
-								"99b1ce8c-93f7-37fd-b29c-5db185f4127b",
-								false,
+								"32454d08-b746-c2ae-8ccd-ea1691ffefca",
+								true,
 							},
 						},
 						name = "Clear",
@@ -1608,8 +1648,10 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Self",
+						category = "Event",
 						conditionType = 7,
+						dequeueIfLuaFalse = true,
+						name = "Event In Combat",
 						uuid = "ea280700-a1ea-0dca-9480-4eec4ebb6ffa",
 						version = 3,
 					},
@@ -1720,37 +1762,99 @@ local tbl =
 					},
 					inheritedIndex = 9,
 				},
-				
-				{
-					data = 
-					{
-						category = "Filter",
-						conditions = 
-						{
-							
-							{
-								"363d1656-11d0-8a6f-9b64-7c676743d496",
-								true,
-							},
-							
-							{
-								"ea280700-a1ea-0dca-9480-4eec4ebb6ffa",
-								true,
-							},
-						},
-						name = "Draw Active",
-						partyTargetNumber = 0,
-						uuid = "99b1ce8c-93f7-37fd-b29c-5db185f4127b",
-						version = 3,
-					},
-				},
 			},
 			displayPath = "Draws & UI",
+			eventType = 30,
 			name = "Lj: PvP | Draw | Max Range",
 			uuid = "e3fdc640-4b68-659a-a6b5-63fb14708b84",
 			version = 2,
 		},
 		inheritedIndex = 16,
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local st = gLj_PvPLBGaugeFriendly\nif st == nil or st.version ~= 2 then\n    local twoPi = math.pi * 2\n    local inner = 0.72\n    local outer = 0.90\n    local minPct = 80\n    local flags = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n\n    st = {\n        version = 2,\n        bgDrawer = TensorCore.getCachedDrawer(0x40000000, nil, 0x40000000, 0x60000000, 1),\n        charge = TensorCore.getCachedDrawer(0x8866FF66, nil, 0x8866FF66, 0xCC66FF66, 1.5),\n        ready = TensorCore.getCachedDrawer(0xCC00FF00, nil, 0xCC00FF00, 0xFF00FF00, 2),\n        draw = function(entityID, playerTeam)\n            local ent = TensorCore.mGetEntity(entityID)\n            if not ent or not ent.alive or ent.pvpteam ~= playerTeam then\n                return true\n            end\n\n            local pct = TensorCore.getPvPLBGauge(entityID)\n            if not pct or pct < minPct then\n                return true\n            end\n\n            local pos = ent.pos\n            st.bgDrawer:addDonut(pos.x, pos.y, pos.z, inner, outer, true, flags)\n\n            if pct >= 100 then\n                st.ready:addDonut(pos.x, pos.y, pos.z, inner, outer, true, flags)\n            else\n                local angle = (pct / 100) * twoPi\n                st.charge:addDonutCone(pos.x, pos.y, pos.z, inner, outer, angle, 0, true, flags)\n            end\n\n            return true\n        end,\n    }\n    gLj_PvPLBGaugeFriendly = st\nend\n\nTensorCore.forEachEntity(\"type=1\", st.draw, TensorCore.mGetPlayer().pvpteam)\n\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"60c53620-d244-ee95-9fd1-0bb5ceedd478",
+								true,
+							},
+						},
+						name = "Draw Friendly LB Rings",
+						uuid = "f2c684ca-d8ea-575d-b7cd-b64e03d6233d",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local st = gLj_PvPLBGaugeEnemy\nif st == nil or st.version ~= 2 then\n    local twoPi = math.pi * 2\n    local inner = 0.72\n    local outer = 0.90\n    local minPct = 80\n    local flags = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n\n    st = {\n        version = 2,\n        bgDrawer = TensorCore.getCachedDrawer(0x40000000, nil, 0x40000000, 0x60000000, 1),\n        charge = TensorCore.getCachedDrawer(0x8800A5FF, nil, 0x8800A5FF, 0xCC00A5FF, 1.5),\n        ready = TensorCore.getCachedDrawer(0xCC0000FF, nil, 0xCC0000FF, 0xFF0000FF, 2),\n        draw = function(entityID, playerTeam)\n            local ent = TensorCore.mGetEntity(entityID)\n            if not ent or not ent.alive or ent.pvpteam == playerTeam then\n                return true\n            end\n\n            local pct = TensorCore.getPvPLBGauge(entityID)\n            if not pct or pct < minPct then\n                return true\n            end\n\n            local pos = ent.pos\n            st.bgDrawer:addDonut(pos.x, pos.y, pos.z, inner, outer, true, flags)\n\n            if pct >= 100 then\n                st.ready:addDonut(pos.x, pos.y, pos.z, inner, outer, true, flags)\n            else\n                local angle = (pct / 100) * twoPi\n                st.charge:addDonutCone(pos.x, pos.y, pos.z, inner, outer, angle, 0, true, flags)\n            end\n\n            return true\n        end,\n    }\n    gLj_PvPLBGaugeEnemy = st\nend\n\nTensorCore.forEachEntity(\"type=1\", st.draw, TensorCore.mGetPlayer().pvpteam)\n\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"60c53620-d244-ee95-9fd1-0bb5ceedd478",
+								true,
+							},
+						},
+						name = "Draw Enemy LB Rings",
+						uuid = "b7e6cde3-b3ac-31b7-b6ea-d3a357a02cdc",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1032,
+							1033,
+							1034,
+							1058,
+							1059,
+							1060,
+							1116,
+							1117,
+							1138,
+							1139,
+							1293,
+							1294,
+							1357,
+							1358,
+						},
+						name = "CC Maps",
+						uuid = "60c53620-d244-ee95-9fd1-0bb5ceedd478",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws & UI",
+			eventType = 12,
+			name = "Lj: PvP | Draw | LB Gauge",
+			uuid = "86431411-6bec-8054-889d-d3b64fec1600",
+			version = 2,
+		},
+		inheritedIndex = 17,
 	},
 	
 	{
@@ -1957,7 +2061,7 @@ local tbl =
 			uuid = "c2b7b031-1adb-a6a6-ae7e-2e6d468d0233",
 			version = 2,
 		},
-		inheritedIndex = 19,
+		inheritedIndex = 20,
 	},
 	
 	{
@@ -2438,7 +2542,7 @@ local tbl =
 			uuid = "777258da-b427-f2e9-9cdf-6cf8ad56ecee",
 			version = 2,
 		},
-		inheritedIndex = 23,
+		inheritedIndex = 24,
 	},
 	
 	{
@@ -2826,7 +2930,7 @@ local tbl =
 			uuid = "d27f6f56-9a8a-455c-89a6-0adaa21e0a86",
 			version = 2,
 		},
-		inheritedIndex = 24,
+		inheritedIndex = 25,
 	},
 	
 	{
@@ -3177,7 +3281,7 @@ local tbl =
 			uuid = "0ec88ca0-cdf4-d740-bb3d-e1df624ccaaf",
 			version = 2,
 		},
-		inheritedIndex = 25,
+		inheritedIndex = 26,
 	},
 	
 	{
@@ -3590,7 +3694,7 @@ local tbl =
 			uuid = "374bd26d-c4ea-e88e-a601-1da2cb34a2b6",
 			version = 2,
 		},
-		inheritedIndex = 26,
+		inheritedIndex = 27,
 	},
 	
 	{
@@ -3931,7 +4035,7 @@ local tbl =
 			uuid = "7f97e235-ee9c-a9f7-a2eb-c7a50050e8b3",
 			version = 2,
 		},
-		inheritedIndex = 27,
+		inheritedIndex = 28,
 	},
 	
 	{
@@ -4397,7 +4501,7 @@ local tbl =
 			uuid = "15c3c3d6-66cc-96ef-95fe-a850d6bcdfc7",
 			version = 2,
 		},
-		inheritedIndex = 28,
+		inheritedIndex = 29,
 	},
 	
 	{
@@ -4664,7 +4768,7 @@ local tbl =
 			uuid = "5cc6f157-e779-1ea1-a6e5-8f03e85ae32e",
 			version = 2,
 		},
-		inheritedIndex = 31,
+		inheritedIndex = 32,
 	},
 	
 	{
@@ -4772,7 +4876,7 @@ local tbl =
 			uuid = "fe8ed107-b88b-c1f2-92af-77543837550e",
 			version = 2,
 		},
-		inheritedIndex = 32,
+		inheritedIndex = 33,
 	},
 	
 	{
@@ -4785,7 +4889,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local targetID = eventArgs.detectionTargetID\nlocal ent = TensorCore.mGetEntity(targetID)\nlocal player = TensorCore.mGetPlayer()\n\nif not ent then\n    self.used = true\n    self.eventConditionMismatch = true\n    return\nend\n\nlocal currentTime = Now()\n\n-- Buffs to track on Enemy players\nlocal enemyBuffsToTrack = {\n    { name = \"Chiten\", ids = { 1240 } },\n    { name = \"Scales\", ids = { 4096 } },\n    { name = \"Invul\",  ids = { 1302, 3039, 394 } },\n    { name = \"Covered\", ids = { 1301 } },\n    { name = \"RoE\", ids = { 3171 } }\n}\n\n-- Buffs to track on Friendly players (your team)\nlocal friendlyBuffsToTrack = {\n    { name = \"Wildfire\", ids = { 1323 } }\n}\n\nlocal activeBuff = nil\nlocal activeText = \"\"\n\n-- Determine which list of buffs to check based on team\nlocal isFriendly = (ent.pvpteam == player.pvpteam)\nlocal buffsToCheck = isFriendly and friendlyBuffsToTrack or enemyBuffsToTrack\n\ndata.ljNextDrawTime = data.ljNextDrawTime or {}\ndata.ljNextDrawTime[targetID] = data.ljNextDrawTime[targetID] or {}\n\n-- Find the active buff from the selected list\nfor _, buffData in ipairs(buffsToCheck) do\n    for _, buffID in ipairs(buffData.ids) do\n        local buff = TensorCore.getBuff(targetID, buffID)\n        if buff then\n            activeBuff = buff\n            activeText = buffData.name\n            break \n        end\n    end\n    if activeBuff then break end\nend\n\n-- Draw WorldText on specific entity\nif activeBuff then\n    local duration = activeBuff.duration or 0\n    if duration <= 0 then \n        duration = 10 -- Fallback duration\n    end\n    \n    local timerMs = math.floor(duration * 1000)\n    local nextAllowedDraw = data.ljNextDrawTime[targetID][activeText] or 0\n    \n    -- Avoid spam draw\n    if currentTime >= nextAllowedDraw then\n        AnyoneCore.addTimedWorldTextOnEnt(timerMs, activeText, targetID, AnyoneCore.white, true, 1.5, 2)\n        data.ljNextDrawTime[targetID][activeText] = currentTime + timerMs\n    end\nend\n\nself.used = true\nself.eventConditionMismatch = true",
+						actionLua = "local targetID = eventArgs.detectionTargetID\nlocal ent = TensorCore.mGetEntity(targetID)\n\nif not ent then\n    self.used = true\n    self.eventConditionMismatch = true\n    return\nend\n\nlocal currentTime = Now()\n\nlocal buffsToTrack = {\n    { name = \"Chiten\", ids = { 1240 }, color = 0xFF0000FF },\n    { name = \"Scales\", ids = { 4096 }, color = 0xFF0000FF },\n    { name = \"Invul\",  ids = { 1302, 3039, 394 }, color = 0xFF0000FF },\n    { name = \"Covered\", ids = { 1301 }, color = 0xFF0000FF },\n    { name = \"RoE\", ids = { 3171 }, color = 0xFF0000FF },\n    { name = \"Wildfire\", ids = { 1323 }, color = 0xFF00FF00 }\n}\n\nlocal activeBuff = nil\nlocal activeText = \"\"\nlocal activeColor = 0xFF0000FF\n\ndata.ljNextDrawTime = data.ljNextDrawTime or {}\ndata.ljNextDrawTime[targetID] = data.ljNextDrawTime[targetID] or {}\n\nfor _, buffData in ipairs(buffsToTrack) do\n    for _, buffID in ipairs(buffData.ids) do\n        local buff = TensorCore.getBuff(targetID, buffID)\n        if buff then\n            activeBuff = buff\n            activeText = buffData.name\n            activeColor = buffData.color\n            break\n        end\n    end\n    if activeBuff then break end\nend\n\nif activeBuff then\n    local duration = activeBuff.duration or 0\n    if duration <= 0 then\n        duration = 10\n    end\n\n    local timerMs = math.floor(duration * 1000)\n    local nextAllowedDraw = data.ljNextDrawTime[targetID][activeText] or 0\n\n    if currentTime >= nextAllowedDraw then\n        AnyoneCore.addTimedWorldTextOnEnt(timerMs, activeText, targetID, activeColor, true, 1.5, 2)\n        data.ljNextDrawTime[targetID][activeText] = currentTime + timerMs\n    end\nend\n\nself.used = true\nself.eventConditionMismatch = true",
 						conditions = 
 						{
 							
@@ -4835,11 +4939,12 @@ local tbl =
 							1302,
 							394,
 							4096,
-							1323,
 							1301,
 							3171,
+							1323,
 						},
 						category = "Party",
+						dequeueIfLuaFalse = true,
 						matchAnyBuff = true,
 						name = "Buff Checks",
 						partyTargetType = "Detection Target",
@@ -4847,6 +4952,19 @@ local tbl =
 						version = 3,
 					},
 					inheritedIndex = 2,
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.detectionTargetID)\nlocal player = TensorCore.mGetPlayer()\nreturn ent ~= nil and ent.pvpteam ~= nil and ent.pvpteam ~= player.pvpteam",
+						dequeueIfLuaFalse = true,
+						name = "Is Enemy Team",
+						uuid = "d1c09e04-7500-6f95-ad80-69902f8aecd6",
+						version = 3,
+					},
+					inheritedIndex = 3,
 				},
 				
 				{
@@ -4860,22 +4978,330 @@ local tbl =
 								"f11d1d88-6957-f1a5-bde9-649984b4286a",
 								true,
 							},
+							
+							{
+								"d1c09e04-7500-6f95-ad80-69902f8aecd6",
+								true,
+							},
 						},
+						dequeueIfLuaFalse = true,
 						filterTargetType = "ContentID",
-						matchAnyBuff = true,
 						partyTargetContentID = 0,
 						uuid = "098bebc0-4fe7-b482-af45-c948beb06d75",
 						version = 3,
 					},
-					inheritedIndex = 3,
+					inheritedIndex = 4,
 				},
 			},
 			displayPath = "Alerts",
-			name = "Lj: PvP | WorldText | Bad Buffs",
+			name = "Lj: PvP | WorldText | Bad Buffs (Enemy)",
 			uuid = "57d43549-0906-9a6e-9c34-555e2e79e0b2",
 			version = 2,
 		},
-		inheritedIndex = 33,
+		inheritedIndex = 34,
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local labels = data.ljFriendlyBadBuffLabels\nif not labels then\n    labels = {\n        [1323] = \"Wildfire\",\n        [1240] = \"Chiten\",\n        [4096] = \"Scales\",\n        [1302] = \"Invul\",\n        [3039] = \"Invul\",\n        [394]  = \"Invul\",\n        [1301] = \"Covered\",\n        [3171] = \"RoE\",\n    }\n    data.ljFriendlyBadBuffLabels = labels\nend\n\nlocal buffID = eventArgs.buffID\nlocal text = labels[buffID]\nif not text then\n    self.used = true\n    return\nend\n\nlocal entityID = eventArgs.entityID\nlocal draws = data.ljFriendlyBadBuffDraws\nif not draws then\n    draws = {}\n    data.ljFriendlyBadBuffDraws = draws\nend\nlocal entDraws = draws[entityID]\nif not entDraws then\n    entDraws = {}\n    draws[entityID] = entDraws\nend\n\nlocal prev = entDraws[buffID]\nif prev then\n    AnyoneCore.removeTimedWorldText(prev)\n    entDraws[buffID] = nil\nend\n\nlocal duration = eventArgs.remaining\nif not duration or duration <= 0 then\n    duration = eventArgs.buffDuration\nend\nif not duration or duration <= 0 then\n    duration = 10\nend\n\nlocal color = (buffID == 1323) and 0xFF0000FF or 0xFF00FF00\nlocal timerMs = math.floor(duration * 1000)\nentDraws[buffID] = AnyoneCore.addTimedWorldTextOnEnt(timerMs, text, entityID, color, true, 1.5, 2)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"163af704-34e1-ff1c-b2cd-e3642125bbf0",
+								true,
+							},
+							
+							{
+								"6c1404c0-2243-c5c2-bfe7-caf1d441609e",
+								true,
+							},
+							
+							{
+								"57e5dfb6-98d2-534d-ad6b-9f2751538df0",
+								true,
+							},
+							
+							{
+								"0506fc09-c1e8-6d34-96c5-f61bec38d0a1",
+								true,
+							},
+						},
+						name = "Draw Bad Buff",
+						uuid = "8f866e84-69d0-d948-a422-697e474b861b",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local entityID = eventArgs.entityID\nlocal buffID = eventArgs.buffID\nlocal entDraws = data.ljFriendlyBadBuffDraws[entityID]\nAnyoneCore.removeTimedWorldText(entDraws[buffID])\nentDraws[buffID] = nil\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"163af704-34e1-ff1c-b2cd-e3642125bbf0",
+								true,
+							},
+							
+							{
+								"6c1404c0-2243-c5c2-bfe7-caf1d441609e",
+								false,
+							},
+							
+							{
+								"f24866ca-5fe7-18dc-a129-0cea8e5fe07b",
+								true,
+							},
+							
+							{
+								"0506fc09-c1e8-6d34-96c5-f61bec38d0a1",
+								true,
+							},
+						},
+						name = "Clear Bad Buff",
+						uuid = "f1195b25-95f4-1d3b-a5af-e1c4a000fc27",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return TensorCore.isPVPMap()",
+						dequeueIfLuaFalse = true,
+						name = "PVP Map",
+						uuid = "57e5dfb6-98d2-534d-ad6b-9f2751538df0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return AnyoneCore ~= nil",
+						dequeueIfLuaFalse = true,
+						name = "AnyoneCore Loaded",
+						uuid = "0506fc09-c1e8-6d34-96c5-f61bec38d0a1",
+						version = 3,
+					},
+					inheritedIndex = 2,
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 4,
+						eventBuffKindLose = false,
+						name = "Kind: Active",
+						uuid = "6c1404c0-2243-c5c2-bfe7-caf1d441609e",
+						version = 3,
+					},
+					inheritedIndex = 3,
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local draws = data.ljFriendlyBadBuffDraws\nlocal entDraws = draws and draws[eventArgs.entityID]\nreturn entDraws ~= nil and entDraws[eventArgs.buffID] ~= nil",
+						dequeueIfLuaFalse = true,
+						name = "Has Bad Buff Draw",
+						uuid = "f24866ca-5fe7-18dc-a129-0cea8e5fe07b",
+						version = 3,
+					},
+					inheritedIndex = 4,
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventBuffID = 1323,
+						name = "Wildfire (1323)",
+						uuid = "77aacdbe-dbe7-d37b-b6e5-13d323d0538a",
+						version = 3,
+					},
+					inheritedIndex = 5,
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventBuffID = 1240,
+						name = "Chiten (1240)",
+						uuid = "6d58c024-ac42-b0cd-86a7-dee22734633b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventBuffID = 4096,
+						name = "Scales (4096)",
+						uuid = "0ed72f21-b4c1-899a-a9ce-23515d9cfa18",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventBuffID = 1302,
+						name = "Hallowed (1302)",
+						uuid = "2c5be666-bbd3-1ac3-9d10-9eafb188fca6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventBuffID = 3039,
+						name = "Undead (3039)",
+						uuid = "b36ab482-9026-891a-8e92-22accd407d22",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventBuffID = 394,
+						name = "Holmgang (394)",
+						uuid = "7af8b809-08b7-f3a6-b065-99eadb0b62f6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventBuffID = 1301,
+						name = "Covered (1301)",
+						uuid = "4e7a452d-3a17-cdf8-8ddd-461f3186e1b3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventBuffID = 3171,
+						name = "RoE (3171)",
+						uuid = "bc89c127-be38-c56f-bc52-816f802feadc",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Filter",
+						conditionLua = "local id = eventArgs.buffID\nreturn id == 1323",
+						conditions = 
+						{
+							
+							{
+								"77aacdbe-dbe7-d37b-b6e5-13d323d0538a",
+								true,
+							},
+							
+							{
+								"6d58c024-ac42-b0cd-86a7-dee22734633b",
+								true,
+							},
+							
+							{
+								"0ed72f21-b4c1-899a-a9ce-23515d9cfa18",
+								true,
+							},
+							
+							{
+								"2c5be666-bbd3-1ac3-9d10-9eafb188fca6",
+								true,
+							},
+							
+							{
+								"b36ab482-9026-891a-8e92-22accd407d22",
+								true,
+							},
+							
+							{
+								"7af8b809-08b7-f3a6-b065-99eadb0b62f6",
+								true,
+							},
+							
+							{
+								"4e7a452d-3a17-cdf8-8ddd-461f3186e1b3",
+								true,
+							},
+							
+							{
+								"bc89c127-be38-c56f-bc52-816f802feadc",
+								true,
+							},
+						},
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventBuffID = 1323,
+						matchAnyBuff = true,
+						name = "Buff: Tracked",
+						partyTargetNumber = 0,
+						uuid = "163af704-34e1-ff1c-b2cd-e3642125bbf0",
+						version = 3,
+					},
+					inheritedIndex = 13,
+				},
+			},
+			displayPath = "Alerts",
+			eventType = 8,
+			name = "Lj: PvP | WorldText | Bad Buffs (Friendly)",
+			uuid = "3208cecb-4e80-393a-a42b-d56892f9e468",
+			version = 2,
+		},
+		inheritedIndex = 35,
 	},
 	
 	{
@@ -4903,33 +5329,38 @@ local tbl =
 						{
 							
 							{
-								"9bbac16e-0d08-4d20-911a-d4fbda712245",
+								"c7552161-9e35-232a-b400-862f3742ee84",
 								true,
 							},
 							
 							{
-								"c61005ce-7dbf-a77b-a24e-95f1fc281220",
+								"36086e9b-aba9-e081-a4f0-8950208a508b",
 								true,
 							},
 							
 							{
-								"44594cd9-624b-f9e1-9a1f-e1b438370d7d",
+								"a02d77ae-a2c0-f036-9f8e-7eb4d400845a",
 								true,
 							},
 							
 							{
-								"ec298f2d-593c-d853-9443-ef773d32486b",
+								"34b09021-2754-2f99-9a59-cc9f9e419f24",
 								false,
 							},
 							
 							{
-								"12c3af37-3cf4-8692-a47c-06065abd135c",
+								"6ce82e4c-dd8f-7a06-94c5-0f3462c1d64d",
+								true,
+							},
+							
+							{
+								"94ca850c-24d8-99d9-8ca7-867914b899b5",
 								true,
 							},
 						},
 						gVar = "ACR_RikuAST3_CD",
 						ignoreWeaveRules = true,
-						uuid = "1adc0207-d703-1c57-8ef6-f9f3afb4a7c9",
+						uuid = "2ddfbc1d-9fe7-5aad-83cc-0294dc949a2b",
 						version = 2.1,
 					},
 				},
@@ -4944,18 +5375,32 @@ local tbl =
 						{
 							
 							{
-								"b55ab72a-5ff7-7a61-a596-b4a417c3b9b6",
+								"c7552161-9e35-232a-b400-862f3742ee84",
 								true,
 							},
 							
 							{
-								"12c3af37-3cf4-8692-a47c-06065abd135c",
+								"feb1372a-a951-6fc0-a10d-305d6daac474",
+								true,
+							},
+							
+							{
+								"36086e9b-aba9-e081-a4f0-8950208a508b",
+								true,
+							},
+							
+							{
+								"6ce82e4c-dd8f-7a06-94c5-0f3462c1d64d",
+								true,
+							},
+							
+							{
+								"5358afe9-4710-8f52-9ce0-22e2030795f4",
 								true,
 							},
 						},
-						gVar = "ACR_TensorMagnum3_CD",
 						name = "Visual Alert",
-						uuid = "47f970e3-2be0-d0bd-95e6-af69ed941118",
+						uuid = "1dd8f10b-48b8-b372-9d93-4254e031843d",
 						version = 2.1,
 					},
 				},
@@ -4971,18 +5416,32 @@ local tbl =
 						{
 							
 							{
-								"b55ab72a-5ff7-7a61-a596-b4a417c3b9b6",
+								"c7552161-9e35-232a-b400-862f3742ee84",
 								true,
 							},
 							
 							{
-								"12c3af37-3cf4-8692-a47c-06065abd135c",
+								"feb1372a-a951-6fc0-a10d-305d6daac474",
+								true,
+							},
+							
+							{
+								"36086e9b-aba9-e081-a4f0-8950208a508b",
+								true,
+							},
+							
+							{
+								"6ce82e4c-dd8f-7a06-94c5-0f3462c1d64d",
+								true,
+							},
+							
+							{
+								"92fc8103-813a-f56c-afa6-696bd8cb44c2",
 								true,
 							},
 						},
-						gVar = "ACR_TensorMagnum3_CD",
 						name = "TTS Alert",
-						uuid = "a7ff171c-2cd1-f96f-b325-6a72022968af",
+						uuid = "36dc1186-88a8-f842-8f1c-3856dabc21a8",
 						version = 2.1,
 					},
 				},
@@ -4997,10 +5456,9 @@ local tbl =
 						conditionLua = "return TensorCore.isPVPMap()",
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
-						uuid = "9bbac16e-0d08-4d20-911a-d4fbda712245",
+						uuid = "c7552161-9e35-232a-b400-862f3742ee84",
 						version = 3,
 					},
-					inheritedIndex = 1,
 				},
 				
 				{
@@ -5027,10 +5485,9 @@ local tbl =
 							1358,
 						},
 						name = "CC Maps",
-						uuid = "b55ab72a-5ff7-7a61-a596-b4a417c3b9b6",
+						uuid = "feb1372a-a951-6fc0-a10d-305d6daac474",
 						version = 3,
 					},
-					inheritedIndex = 2,
 				},
 				
 				{
@@ -5040,10 +5497,9 @@ local tbl =
 						conditionLua = "return ACR.IsActive()",
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
-						uuid = "c61005ce-7dbf-a77b-a24e-95f1fc281220",
+						uuid = "36086e9b-aba9-e081-a4f0-8950208a508b",
 						version = 3,
 					},
-					inheritedIndex = 3,
 				},
 				
 				{
@@ -5053,10 +5509,9 @@ local tbl =
 						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.detectionTargetID)\nlocal player = TensorCore.mGetPlayer()\n\nreturn ent ~= nil and ent.pvpteam ~= player.pvpteam\n",
 						name = "Enemy",
 						partyTargetSubType = 1,
-						uuid = "f0c8f496-b3dc-99c2-9593-2ead3df6cf25",
+						uuid = "7f9a6738-787b-8eaa-8cb7-5f65abc2f6b7",
 						version = 3,
 					},
-					inheritedIndex = 4,
 				},
 				
 				{
@@ -5067,10 +5522,9 @@ local tbl =
 						conditionType = 2,
 						hpValue = 70,
 						name = "Self: HP <= 70%",
-						uuid = "44594cd9-624b-f9e1-9a1f-e1b438370d7d",
+						uuid = "a02d77ae-a2c0-f036-9f8e-7eb4d400845a",
 						version = 3,
 					},
-					inheritedIndex = 5,
 				},
 				
 				{
@@ -5080,7 +5534,7 @@ local tbl =
 						category = "Party",
 						name = "Buff: Unsealed Seiton Tenchu",
 						partyTargetType = "Detection Target",
-						uuid = "5ec95fbb-725b-398b-b7f7-4eb748edb2ff",
+						uuid = "94ca850c-24d8-99d9-8ca7-867914b899b5",
 						version = 3,
 					},
 				},
@@ -5092,10 +5546,9 @@ local tbl =
 						channelCheckSpellID = 29055,
 						conditionType = 10,
 						name = "Self: Standard-issue Elixir",
-						uuid = "ec298f2d-593c-d853-9443-ef773d32486b",
+						uuid = "34b09021-2754-2f99-9a59-cc9f9e419f24",
 						version = 3,
 					},
-					inheritedIndex = 7,
 				},
 				
 				{
@@ -5106,28 +5559,45 @@ local tbl =
 						{
 							
 							{
-								"f0c8f496-b3dc-99c2-9593-2ead3df6cf25",
-								true,
-							},
-							
-							{
-								"5ec95fbb-725b-398b-b7f7-4eb748edb2ff",
+								"7f9a6738-787b-8eaa-8cb7-5f65abc2f6b7",
 								true,
 							},
 						},
 						filterTargetType = "ContentID",
 						partyTargetContentID = 0,
-						uuid = "12c3af37-3cf4-8692-a47c-06065abd135c",
+						uuid = "6ce82e4c-dd8f-7a06-94c5-0f3462c1d64d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local targetID = eventArgs.detectionTargetID\nif targetID == nil then return false end\nlocal active = TensorCore.hasBuff(targetID, 3192)\nlocal state = data.lj_pvp_enemy_nin_lb_visual\nif state == nil then state = { active = false }; data.lj_pvp_enemy_nin_lb_visual = state end\nlocal wasActive = state.active\nstate.active = active\nreturn active and not wasActive",
+						name = "NIN LB First Seen - Visual",
+						uuid = "5358afe9-4710-8f52-9ce0-22e2030795f4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local targetID = eventArgs.detectionTargetID\nif targetID == nil then return false end\nlocal active = TensorCore.hasBuff(targetID, 3192)\nlocal state = data.lj_pvp_enemy_nin_lb_tts\nif state == nil then state = { active = false }; data.lj_pvp_enemy_nin_lb_tts = state end\nlocal wasActive = state.active\nstate.active = active\nreturn active and not wasActive",
+						name = "NIN LB First Seen - TTS",
+						uuid = "92fc8103-813a-f56c-afa6-696bd8cb44c2",
 						version = 3,
 					},
 				},
 			},
 			displayPath = "Limit Breaks",
 			name = "Lj: PvP | LB | Enemy NIN Active",
-			uuid = "ad452ec0-37a5-82ab-ad7b-de7c801d86b6",
+			uuid = "6dc094d3-1cd9-3a87-baa4-c525c4b2ada0",
 			version = 2,
 		},
-		inheritedIndex = 35,
+		inheritedIndex = 38,
 	},
 	
 	{
@@ -5581,199 +6051,7 @@ local tbl =
 			uuid = "86bcef7b-50e5-082f-971d-d5c3fd7d03ee",
 			version = 2,
 		},
-		inheritedIndex = 36,
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						actionID = 29054,
-						allowInterrupt = true,
-						conditions = 
-						{
-							
-							{
-								"f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
-								true,
-							},
-							
-							{
-								"0d4f6789-878e-72a1-b090-69cf2f3242c3",
-								true,
-							},
-							
-							{
-								"d0977c20-4cc5-d2a6-97a7-adf970bc71df",
-								true,
-							},
-							
-							{
-								"21801a39-f772-9e60-a675-2c120844cfd0",
-								true,
-							},
-						},
-						gVar = "ACR_TensorMagnum3_CD",
-						ignoreWeaveRules = true,
-						uuid = "8fd5e789-4a5f-ad80-9be5-bba03463e2e2",
-						version = 2.1,
-					},
-				},
-				
-				{
-					data = 
-					{
-						actionID = 29711,
-						allowInterrupt = true,
-						conditions = 
-						{
-							
-							{
-								"f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
-								true,
-							},
-							
-							{
-								"0d4f6789-878e-72a1-b090-69cf2f3242c3",
-								true,
-							},
-							
-							{
-								"85b82f7a-ea69-5eb6-87c2-268a26855245",
-								true,
-							},
-							
-							{
-								"21801a39-f772-9e60-a675-2c120844cfd0",
-								true,
-							},
-							
-							{
-								"c4246bf2-6f5f-c761-8d3f-e1401d62d0f8",
-								true,
-							},
-						},
-						gVar = "ACR_RikuAST3_CD",
-						ignoreWeaveRules = true,
-						uuid = "6ab2f3b1-1b88-9d69-9f3b-8aea0c910afb",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "return IsPVPMap()",
-						dequeueIfLuaFalse = true,
-						name = "PVP Map",
-						uuid = "f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "return ACR.IsActive()",
-						dequeueIfLuaFalse = true,
-						name = "Bot Enabled",
-						uuid = "0d4f6789-878e-72a1-b090-69cf2f3242c3",
-						version = 3,
-					},
-					inheritedIndex = 2,
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						eventArgType = 2,
-						eventSpellID = 29415,
-						name = "Marksman's Spite",
-						uuid = "31fc26ba-33c6-3697-be69-04ace2cf732f",
-						version = 3,
-					},
-					inheritedIndex = 3,
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						eventArgType = 2,
-						eventSpellID = 29515,
-						name = "Seiton Tenchu",
-						uuid = "85b82f7a-ea69-5eb6-87c2-268a26855245",
-						version = 3,
-					},
-					inheritedIndex = 4,
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						eventArgOptionType = 3,
-						eventArgType = 2,
-						spellIDList = 
-						{
-							29515,
-							29415,
-						},
-						uuid = "d0977c20-4cc5-d2a6-97a7-adf970bc71df",
-						version = 3,
-					},
-					inheritedIndex = 5,
-				},
-				
-				{
-					data = 
-					{
-						category = "Party",
-						conditionType = 10,
-						dequeueIfLuaFalse = true,
-						eventArgType = 3,
-						name = "Targeted at Me",
-						partyTargetType = "Event Target",
-						uuid = "21801a39-f772-9e60-a675-2c120844cfd0",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Self",
-						comparator = 2,
-						conditionType = 2,
-						hpValue = 70,
-						name = "Self: HP <= 70%",
-						uuid = "c4246bf2-6f5f-c761-8d3f-e1401d62d0f8",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Limit Breaks",
-			enabled = false,
-			eventType = 2,
-			name = "Lj: PvP | LB | Guard",
-			uuid = "97c161b8-82c2-a45a-a192-1955d8a9ce3c",
-			version = 2,
-		},
-		inheritedIndex = 37,
+		inheritedIndex = 39,
 	},
 	
 	{
@@ -5796,7 +6074,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "ljCCData = {}\nljCCData.Party = {}\nljCCData.Enemy = {}\n\nself.used = true",
+						actionLua = "ljCCData = ljCCData or { PartyLocked = true, EnemyLocked = true }\nljCCData.Party = {}\nljCCData.Enemy = {}\nself.used = true",
 						conditions = 
 						{
 							
@@ -5817,7 +6095,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local jobMap = {\n    [19] = \"PLD\", [20] = \"MNK\", [21] = \"WAR\", [22] = \"DRG\", [23] = \"BRD\",\n    [24] = \"WHM\", [25] = \"BLM\", [27] = \"SMN\", [28] = \"SCH\", [30] = \"NIN\",\n    [31] = \"MCH\", [32] = \"DRK\", [33] = \"AST\", [34] = \"SAM\", [35] = \"RDM\",\n    [37] = \"GNB\", [38] = \"DNC\", [39] = \"RPR\", [40] = \"SGE\", [41] = \"VPR\",\n    [42] = \"PCT\"\n}\n\n-- Custom sort priority mapping\nlocal jobPriority = {\n    [19] = 1,  [21] = 2,  [32] = 3,  [37] = 4,  -- Tanks\n    [24] = 5,  [28] = 6,  [33] = 7,  [40] = 8,  -- Healers\n    [20] = 9,  [22] = 10, [30] = 11, [34] = 12, [39] = 13, [41] = 14, -- Melee\n    [23] = 15, [31] = 16, [38] = 17, -- Ranged\n    [25] = 18, [27] = 19, [35] = 20, [42] = 21  -- Casters\n}\n\nlocal function getJobAbbr(jobId)\n    return jobMap[jobId] or tostring(jobId)\nend\n\nlocal party = TensorCore.getEntityGroupList(\"Party\") or {}\nlocal enemies = TensorCore.getEntityGroupList(\"Enemy\") or {}\nlocal myId = TensorCore.mGetPlayer().id\n\n-- Process Party\nlocal tempParty = {}\nfor _, p in pairs(party) do\n    table.insert(tempParty, { id = p.id, job = p.job, name = getJobAbbr(p.job) })\nend\n\ntable.sort(tempParty, function(a, b)\n    -- You are always at the top\n    if a.id == myId then return true end\n    if b.id == myId then return false end\n    \n    local pA = jobPriority[a.job] or 99\n    local pB = jobPriority[b.job] or 99\n    \n    if pA == pB then return a.name < b.name end\n    return pA < pB\nend)\nljCCData.Party = tempParty\n\n-- Process Enemy\nlocal tempEnemy = {}\nfor _, e in pairs(enemies) do\n    table.insert(tempEnemy, { id = e.id, job = e.job, name = getJobAbbr(e.job) })\nend\n\ntable.sort(tempEnemy, function(a, b)\n    local pA = jobPriority[a.job] or 99\n    local pB = jobPriority[b.job] or 99\n    \n    if pA == pB then return a.name < b.name end\n    return pA < pB\nend)\nljCCData.Enemy = tempEnemy\n\n--d(\"CC Teams Initialized, Sorted, and Cached.\")\n\nself.used = true",
+						actionLua = "local cache = gLj_CCParticipants\nif cache == nil then\n    local jobMap = {\n        [19] = \"PLD\", [20] = \"MNK\", [21] = \"WAR\", [22] = \"DRG\", [23] = \"BRD\",\n        [24] = \"WHM\", [25] = \"BLM\", [27] = \"SMN\", [28] = \"SCH\", [30] = \"NIN\",\n        [31] = \"MCH\", [32] = \"DRK\", [33] = \"AST\", [34] = \"SAM\", [35] = \"RDM\",\n        [37] = \"GNB\", [38] = \"DNC\", [39] = \"RPR\", [40] = \"SGE\", [41] = \"VPR\",\n        [42] = \"PCT\"\n    }\n    local jobPriority = {\n        [19] = 1,  [21] = 2,  [32] = 3,  [37] = 4,\n        [24] = 5,  [28] = 6,  [33] = 7,  [40] = 8,\n        [20] = 9,  [22] = 10, [30] = 11, [34] = 12, [39] = 13, [41] = 14,\n        [23] = 15, [31] = 16, [38] = 17,\n        [25] = 18, [27] = 19, [35] = 20, [42] = 21\n    }\n    cache = {\n        jobMap = jobMap,\n        jobPriority = jobPriority,\n        myId = 0,\n    }\n    cache.sortParty = function(a, b)\n        if a.id == cache.myId then return true end\n        if b.id == cache.myId then return false end\n        local pA = jobPriority[a.job] or 99\n        local pB = jobPriority[b.job] or 99\n        if pA == pB then return a.name < b.name end\n        return pA < pB\n    end\n    cache.sortEnemy = function(a, b)\n        local pA = jobPriority[a.job] or 99\n        local pB = jobPriority[b.job] or 99\n        if pA == pB then return a.name < b.name end\n        return pA < pB\n    end\n    gLj_CCParticipants = cache\nend\n\nlocal party = TensorCore.getEntityGroupList(\"Party\") or {}\nlocal enemies = TensorCore.getEntityGroupList(\"Enemy\") or {}\nlocal myId = TensorCore.mGetPlayer().id\ncache.myId = myId\n\nlocal tempParty = {}\nfor _, p in pairs(party) do\n    local id = p.id\n    table.insert(tempParty, {\n        id = id,\n        job = p.job,\n        name = cache.jobMap[p.job] or tostring(p.job),\n        pushId = \"Party_\" .. tostring(id)\n    })\nend\ntable.sort(tempParty, cache.sortParty)\nljCCData.Party = tempParty\n\nlocal tempEnemy = {}\nfor _, e in pairs(enemies) do\n    local id = e.id\n    table.insert(tempEnemy, {\n        id = id,\n        job = e.job,\n        name = cache.jobMap[e.job] or tostring(e.job),\n        pushId = \"Enemy_\" .. tostring(id)\n    })\nend\ntable.sort(tempEnemy, cache.sortEnemy)\nljCCData.Enemy = tempEnemy\n\nif #tempParty >= 5 and #tempEnemy >= 5 then\n    self.used = true\nend",
 						conditions = 
 						{
 							
@@ -5866,6 +6144,7 @@ local tbl =
 				},
 			},
 			displayPath = "Data & Helpers",
+			enabled = false,
 			eventType = 11,
 			name = "Lj: CC | Data | Get Participants",
 			throttleTime = 32000,
@@ -5873,7 +6152,7 @@ local tbl =
 			uuid = "38266338-193d-d0be-a961-cf2abda5c7fb",
 			version = 2,
 		},
-		inheritedIndex = 39,
+		inheritedIndex = 40,
 	},
 	
 	{
@@ -6060,7 +6339,7 @@ local tbl =
 			uuid = "465292e4-8338-277d-ad48-c44adfe7cbe0",
 			version = 2,
 		},
-		inheritedIndex = 40,
+		inheritedIndex = 41,
 	},
 	
 	{
@@ -6187,7 +6466,7 @@ local tbl =
 			uuid = "652fe8d9-229a-e0fc-83eb-858b670aa321",
 			version = 2,
 		},
-		inheritedIndex = 41,
+		inheritedIndex = 42,
 	},
 	
 	{
@@ -6416,7 +6695,7 @@ local tbl =
 			uuid = "91ea61f5-efab-eead-b737-4e21468f7710",
 			version = 2,
 		},
-		inheritedIndex = 42,
+		inheritedIndex = 43,
 	}, 
 	inheritedProfiles = 
 	{
