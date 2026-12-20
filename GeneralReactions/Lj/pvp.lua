@@ -229,7 +229,7 @@ local tbl =
 			{
 				
 				{
-					position = 1,
+					position = 2,
 					type = "add",
 					value = 
 					{
@@ -242,7 +242,7 @@ local tbl =
 							uuid = "61daf165-9495-5a04-9d09-b0cf6775316e",
 							version = 3,
 						},
-						inheritedIndex = 1,
+						inheritedIndex = 2,
 					},
 				},
 				
@@ -322,6 +322,7 @@ local tbl =
 									true,
 								},
 							},
+							dequeueIfLuaFalse = true,
 							matchAnyBuff = true,
 							name = "OR: Jobs",
 							partyTargetNumber = 0,
@@ -591,7 +592,7 @@ local tbl =
 			{
 				
 				{
-					position = 1,
+					position = 2,
 					type = "add",
 					value = 
 					{
@@ -604,7 +605,7 @@ local tbl =
 							uuid = "8542caf5-400d-6515-9d31-10eecc0b76be",
 							version = 3,
 						},
-						inheritedIndex = 1,
+						inheritedIndex = 2,
 					},
 				},
 				
@@ -4780,6 +4781,41 @@ local tbl =
 				{
 					data = 
 					{
+						aType = "Lua",
+						actionLua = "data.ljWildfireSelfLastAlert = Now()\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"be7e0630-0b7d-a41d-a5c5-fa7da60a8563",
+								true,
+							},
+							
+							{
+								"edd8e31e-d93b-f540-bad7-813652045e60",
+								true,
+							},
+							
+							{
+								"43ce0f95-04e3-80b4-853f-6da8272b5816",
+								true,
+							},
+							
+							{
+								"96375a4f-ef44-afa9-9610-cb6048f78dac",
+								true,
+							},
+						},
+						name = "Record Wildfire Alert",
+						uuid = "9223acc3-3167-10cc-b8a2-f05b5539c3d6",
+						version = 2.1,
+					},
+					inheritedIndex = 1,
+				},
+				
+				{
+					data = 
+					{
 						aType = "Alert",
 						alertDuration = 8000,
 						alertPriority = 2,
@@ -4805,7 +4841,7 @@ local tbl =
 							},
 							
 							{
-								"96375a4f-ef44-afa9-9610-cb6048f78dac",
+								"3a7589a3-c4f4-a394-896b-f7049802d829",
 								true,
 							},
 						},
@@ -4862,10 +4898,21 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if self.duplicateAccepted ~= nil then\n    return self.duplicateAccepted\nend\n\nlocal now = Now()\nlocal last = data.ljWildfireSelfLastAlert\n\nself.duplicateAccepted =\n    last == nil or now - last >= 1000\n\nif self.duplicateAccepted then\n    data.ljWildfireSelfLastAlert = now\nend\n\nreturn self.duplicateAccepted",
+						conditionLua = "local last = data.ljWildfireSelfLastAlert\nreturn last == nil or TimeSince(last) >= 1000",
 						dequeueIfLuaFalse = true,
 						name = "Wildfire Duplicate Spam Protection",
 						uuid = "96375a4f-ef44-afa9-9610-cb6048f78dac",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						actionUUID = "9223acc3-3167-10cc-b8a2-f05b5539c3d6",
+						category = "Action",
+						name = "Record Used",
+						uuid = "3a7589a3-c4f4-a394-896b-f7049802d829",
 						version = 3,
 					},
 				},
@@ -6144,7 +6191,6 @@ local tbl =
 				},
 			},
 			displayPath = "Data & Helpers",
-			enabled = false,
 			eventType = 11,
 			name = "Lj: CC | Data | Get Participants",
 			throttleTime = 32000,
