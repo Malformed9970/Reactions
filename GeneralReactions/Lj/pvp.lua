@@ -862,7 +862,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "return FFXIV_Common_BotRunning\n--return ACR.IsActive()",
+						conditionLua = "return FFXIV_Common_BotRunning and gBotMode == \"assistMode\"\n--return ACR.IsActive()",
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "3fa8ea45-c4f9-4e71-9eba-ef17f6fdf983",
@@ -4781,41 +4781,6 @@ local tbl =
 				{
 					data = 
 					{
-						aType = "Lua",
-						actionLua = "data.ljWildfireSelfLastAlert = Now()\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"be7e0630-0b7d-a41d-a5c5-fa7da60a8563",
-								true,
-							},
-							
-							{
-								"edd8e31e-d93b-f540-bad7-813652045e60",
-								true,
-							},
-							
-							{
-								"43ce0f95-04e3-80b4-853f-6da8272b5816",
-								true,
-							},
-							
-							{
-								"96375a4f-ef44-afa9-9610-cb6048f78dac",
-								true,
-							},
-						},
-						name = "Record Wildfire Alert",
-						uuid = "9223acc3-3167-10cc-b8a2-f05b5539c3d6",
-						version = 2.1,
-					},
-					inheritedIndex = 1,
-				},
-				
-				{
-					data = 
-					{
 						aType = "Alert",
 						alertDuration = 8000,
 						alertPriority = 2,
@@ -4826,12 +4791,12 @@ local tbl =
 						{
 							
 							{
-								"be7e0630-0b7d-a41d-a5c5-fa7da60a8563",
+								"edd8e31e-d93b-f540-bad7-813652045e60",
 								true,
 							},
 							
 							{
-								"edd8e31e-d93b-f540-bad7-813652045e60",
+								"d176370b-d640-ca8c-b03b-37952acf67a7",
 								true,
 							},
 							
@@ -4841,7 +4806,7 @@ local tbl =
 							},
 							
 							{
-								"3a7589a3-c4f4-a394-896b-f7049802d829",
+								"be7e0630-0b7d-a41d-a5c5-fa7da60a8563",
 								true,
 							},
 						},
@@ -4874,8 +4839,9 @@ local tbl =
 						category = "Event",
 						dequeueIfLuaFalse = true,
 						eventArgType = 2,
+						eventBuffID = 1323,
 						eventSpellID = 29409,
-						name = "Event: Wildfire Cast",
+						name = "Event: Wildfire (1323)",
 						uuid = "edd8e31e-d93b-f540-bad7-813652045e60",
 						version = 3,
 					},
@@ -4887,8 +4853,8 @@ local tbl =
 						category = "Self",
 						conditionType = 9,
 						dequeueIfLuaFalse = true,
-						name = "Self: Event Target",
-						partyTargetType = "Event Target",
+						name = "Self: Event Entity",
+						partyTargetType = "Event Entity",
 						uuid = "43ce0f95-04e3-80b4-853f-6da8272b5816",
 						version = 3,
 					},
@@ -4897,28 +4863,20 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
-						conditionLua = "local last = data.ljWildfireSelfLastAlert\nreturn last == nil or TimeSince(last) >= 1000",
+						category = "Event",
 						dequeueIfLuaFalse = true,
-						name = "Wildfire Duplicate Spam Protection",
-						uuid = "96375a4f-ef44-afa9-9610-cb6048f78dac",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						actionUUID = "9223acc3-3167-10cc-b8a2-f05b5539c3d6",
-						category = "Action",
-						name = "Record Used",
-						uuid = "3a7589a3-c4f4-a394-896b-f7049802d829",
+						eventArgType = 4,
+						eventBuffKindLose = false,
+						eventBuffKindStart = false,
+						eventBuffKindUpdate = false,
+						name = "Kind: Gain",
+						uuid = "d176370b-d640-ca8c-b03b-37952acf67a7",
 						version = 3,
 					},
 				},
 			},
 			displayPath = "Alerts",
-			eventType = 2,
+			eventType = 8,
 			name = "Lj: PvP | Alert | Bad Buff on Self",
 			uuid = "fe8ed107-b88b-c1f2-92af-77543837550e",
 			version = 2,
