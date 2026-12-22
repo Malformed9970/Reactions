@@ -5039,6 +5039,11 @@ local tbl =
 								"0506fc09-c1e8-6d34-96c5-f61bec38d0a1",
 								true,
 							},
+							
+							{
+								"bfb66727-a4fa-89c2-b0d8-29c44fb28489",
+								true,
+							},
 						},
 						name = "Draw Bad Buff",
 						uuid = "8f866e84-69d0-d948-a422-697e474b861b",
@@ -5086,31 +5091,6 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
-						conditionLua = "return TensorCore.isPVPMap()",
-						dequeueIfLuaFalse = true,
-						name = "PVP Map",
-						uuid = "57e5dfb6-98d2-534d-ad6b-9f2751538df0",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "return AnyoneCore ~= nil",
-						dequeueIfLuaFalse = true,
-						name = "AnyoneCore Loaded",
-						uuid = "0506fc09-c1e8-6d34-96c5-f61bec38d0a1",
-						version = 3,
-					},
-					inheritedIndex = 2,
-				},
-				
-				{
-					data = 
-					{
 						category = "Event",
 						dequeueIfLuaFalse = true,
 						eventArgType = 4,
@@ -5119,20 +5099,7 @@ local tbl =
 						uuid = "6c1404c0-2243-c5c2-bfe7-caf1d441609e",
 						version = 3,
 					},
-					inheritedIndex = 3,
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local draws = data.ljFriendlyBadBuffDraws\nlocal entDraws = draws and draws[eventArgs.entityID]\nreturn entDraws ~= nil and entDraws[eventArgs.buffID] ~= nil",
-						dequeueIfLuaFalse = true,
-						name = "Has Bad Buff Draw",
-						uuid = "f24866ca-5fe7-18dc-a129-0cea8e5fe07b",
-						version = 3,
-					},
-					inheritedIndex = 4,
+					inheritedIndex = 1,
 				},
 				
 				{
@@ -5146,7 +5113,7 @@ local tbl =
 						uuid = "77aacdbe-dbe7-d37b-b6e5-13d323d0538a",
 						version = 3,
 					},
-					inheritedIndex = 5,
+					inheritedIndex = 2,
 				},
 				
 				{
@@ -5297,7 +5264,58 @@ local tbl =
 						uuid = "163af704-34e1-ff1c-b2cd-e3642125bbf0",
 						version = 3,
 					},
+					inheritedIndex = 10,
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return TensorCore.isPVPMap()",
+						dequeueIfLuaFalse = true,
+						name = "PVP Map",
+						uuid = "57e5dfb6-98d2-534d-ad6b-9f2751538df0",
+						version = 3,
+					},
+					inheritedIndex = 11,
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return AnyoneCore ~= nil",
+						dequeueIfLuaFalse = true,
+						name = "AnyoneCore Loaded",
+						uuid = "0506fc09-c1e8-6d34-96c5-f61bec38d0a1",
+						version = 3,
+					},
+					inheritedIndex = 12,
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local draws = data.ljFriendlyBadBuffDraws\nlocal entDraws = draws and draws[eventArgs.entityID]\nreturn entDraws ~= nil and entDraws[eventArgs.buffID] ~= nil",
+						dequeueIfLuaFalse = true,
+						name = "Has Bad Buff Draw",
+						uuid = "f24866ca-5fe7-18dc-a129-0cea8e5fe07b",
+						version = 3,
+					},
 					inheritedIndex = 13,
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.entityID)\n\nreturn ent ~= nil and ent.pvpteam == TensorCore.mGetPlayer().pvpteam",
+						dequeueIfLuaFalse = true,
+						name = "My Team",
+						uuid = "bfb66727-a4fa-89c2-b0d8-29c44fb28489",
+						version = 3,
+					},
 				},
 			},
 			displayPath = "Alerts",
