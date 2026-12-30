@@ -17,7 +17,7 @@ local tbl =
 		{
 			name = "Silence Burst (Channeled)",
 			uuid = "f32c9182-0a1c-037f-8464-6f5f68b76ab7",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedObjectUUID = "70ea9af9-d3c4-2b1b-bccc-275237832996",
 		inheritedOverwrites = 
@@ -33,7 +33,7 @@ local tbl =
 						{
 							name = "delay",
 							uuid = "1f69423f-d3bf-fd63-9950-5610ab221e95",
-							version = 2.1,
+							version = 2.2,
 						},
 						inheritedObjectUUID = "359b1325-64e2-665b-ac15-90142670efaa",
 						inheritedOverwrites = 
@@ -73,7 +73,7 @@ local tbl =
 						{
 							name = "delay",
 							uuid = "54a9092d-bdec-0d6e-8c15-a3cbf6031b25",
-							version = 2.1,
+							version = 2.2,
 						},
 						inheritedObjectUUID = "a04eeb8e-ecb0-60a1-91ad-a9711fb1f32a",
 						inheritedOverwrites = 
@@ -113,7 +113,7 @@ local tbl =
 						{
 							name = "",
 							uuid = "bbc6a558-fb47-4d23-bafd-93a76a81a791",
-							version = 2.1,
+							version = 2.2,
 						},
 						inheritedObjectUUID = "53e6e7e5-80e5-eb92-b350-a1498031eae8",
 						inheritedOverwrites = 
@@ -153,7 +153,7 @@ local tbl =
 						{
 							name = "",
 							uuid = "bbe3f65a-9887-7165-8949-2834a8e40092",
-							version = 2.1,
+							version = 2.2,
 						},
 						inheritedObjectUUID = "c87e9f06-e9e6-5d6c-b6f0-e923eb4544a5",
 						inheritedOverwrites = 
@@ -193,7 +193,7 @@ local tbl =
 						{
 							name = "",
 							uuid = "e8728009-6f5d-5cb6-9f4e-d7ae8de7f230",
-							version = 2.1,
+							version = 2.2,
 						},
 						inheritedObjectUUID = "a58f1720-cc05-f978-a8c9-056c5a67921c",
 						inheritedOverwrites = 
@@ -240,7 +240,7 @@ local tbl =
 							dequeueIfLuaFalse = true,
 							name = "PVP Map",
 							uuid = "61daf165-9495-5a04-9d09-b0cf6775316e",
-							version = 3,
+							version = 5,
 						},
 						inheritedIndex = 2,
 					},
@@ -258,7 +258,7 @@ local tbl =
 							jobValue = "BARD",
 							name = "Self: BRD",
 							uuid = "9eb48b04-f16d-8f0e-a85f-9778bd7f2680",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -275,7 +275,7 @@ local tbl =
 							jobValue = "WHITEMAGE",
 							name = "Self: WHM",
 							uuid = "d2bdd910-4d62-95be-ac87-70dfd83ea10a",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -292,7 +292,7 @@ local tbl =
 							jobValue = "DRAGOON",
 							name = "Self: DRG",
 							uuid = "04ccdb10-2677-082e-803a-4db1e9f60d6d",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -327,7 +327,7 @@ local tbl =
 							name = "OR: Jobs",
 							partyTargetNumber = 0,
 							uuid = "2cf5ca6d-301b-bc4c-be48-2d468a57bf3f",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -340,7 +340,7 @@ local tbl =
 		{
 			name = "Silence Burst",
 			uuid = "c12a08be-bb57-85f9-924e-a60dd3ab3844",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedObjectUUID = "1ab51ad0-55c9-767d-865a-5c46475ad7d8",
 		inheritedOverwrites = 
@@ -356,7 +356,7 @@ local tbl =
 						{
 							name = "delay",
 							uuid = "513861a2-84eb-6af4-a318-f286f87fe061",
-							version = 2.1,
+							version = 2.2,
 						},
 						inheritedObjectUUID = "83ec9852-8c04-14e3-a0e6-9346ea95f669",
 						inheritedOverwrites = 
@@ -396,7 +396,7 @@ local tbl =
 						{
 							name = "delay",
 							uuid = "094600c8-5b47-135d-83b0-5a91270ee0e3",
-							version = 2.1,
+							version = 2.2,
 						},
 						inheritedObjectUUID = "a2a4264f-81fe-c319-9936-7692f07e121a",
 						inheritedOverwrites = 
@@ -436,7 +436,7 @@ local tbl =
 						{
 							name = "",
 							uuid = "3eeaf9a3-0486-96ec-b73f-eb42a43d87c9",
-							version = 2.1,
+							version = 2.2,
 						},
 						inheritedObjectUUID = "53e6e7e5-80e5-eb92-b350-a1498031eae8",
 						inheritedOverwrites = 
@@ -476,7 +476,7 @@ local tbl =
 						{
 							name = "",
 							uuid = "a69860da-fb04-1a42-bd75-caff4ef7ec60",
-							version = 2.1,
+							version = 2.2,
 						},
 						inheritedObjectUUID = "c87e9f06-e9e6-5d6c-b6f0-e923eb4544a5",
 						inheritedOverwrites = 
@@ -516,7 +516,7 @@ local tbl =
 						{
 							name = "",
 							uuid = "ded04d61-02f6-366d-84e8-6cbadcf2e091",
-							version = 2.1,
+							version = 2.2,
 						},
 						inheritedObjectUUID = "a58f1720-cc05-f978-a8c9-056c5a67921c",
 						inheritedOverwrites = 
@@ -556,7 +556,7 @@ local tbl =
 						{
 							name = "",
 							uuid = "b27e14a6-7836-d009-9191-9821e6b445a7",
-							version = 2.1,
+							version = 2.2,
 						},
 						inheritedObjectUUID = "5fc14336-a6d2-4812-8740-cd077cb4be36",
 						inheritedOverwrites = 
@@ -603,7 +603,7 @@ local tbl =
 							dequeueIfLuaFalse = true,
 							name = "PVP Map",
 							uuid = "8542caf5-400d-6515-9d31-10eecc0b76be",
-							version = 3,
+							version = 5,
 						},
 						inheritedIndex = 2,
 					},
@@ -621,7 +621,7 @@ local tbl =
 							jobValue = "BARD",
 							name = "Self: BRD",
 							uuid = "87f7196a-8caf-da13-b0b6-5e0f03ca7b09",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -638,7 +638,7 @@ local tbl =
 							jobValue = "WHITEMAGE",
 							name = "Self: WHM",
 							uuid = "d32f985c-a727-348f-b1c0-51ecac512f05",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -656,7 +656,7 @@ local tbl =
 							jobValue = "REDMAGE",
 							name = "Self: RDM",
 							uuid = "d01cd764-9d79-c00b-ac21-6d893bec675d",
-							version = 3,
+							version = 5,
 						},
 						inheritedIndex = 8,
 					},
@@ -674,7 +674,7 @@ local tbl =
 							jobValue = "DRAGOON",
 							name = "Self: DRG",
 							uuid = "78a47d0a-f16d-b87d-aefa-47ed9bc87864",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -713,7 +713,7 @@ local tbl =
 							name = "OR: Jobs",
 							partyTargetNumber = 0,
 							uuid = "cdb4aeda-ba52-bb33-b508-2fcecf35c7de",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -726,7 +726,7 @@ local tbl =
 		{
 			name = "TTS Warrior Limit Break",
 			uuid = "ac5bd5dc-7366-06da-aa13-ada02bdd8f5f",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedObjectUUID = "72ead624-26b2-190d-aaaf-572e004ce8fb",
 		inheritedOverwrites = 
@@ -742,7 +742,7 @@ local tbl =
 						{
 							name = "",
 							uuid = "4ebaa876-3c65-113a-8c33-aa9d6b444d4e",
-							version = 3,
+							version = 5,
 						},
 						inheritedObjectUUID = "306cbd53-e970-ea90-a075-717f63a0806a",
 						inheritedOverwrites = 
@@ -794,7 +794,7 @@ local tbl =
 						gVar = "ACR_TensorViper3_CD",
 						name = "Enable Assist",
 						uuid = "9c83ae5f-77ac-5ad4-8afd-75c8bd3916d0",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -819,7 +819,7 @@ local tbl =
 						gVar = "ACR_TensorViper3_CD",
 						name = "Disable Assist",
 						uuid = "77116cba-4b0f-69ec-a8ba-97f9153db76a",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -838,7 +838,7 @@ local tbl =
 						},
 						name = "Blacklist Mech AoEs in RW",
 						uuid = "ccf0e5a5-b5d6-00c5-9c6e-6c6c62241bb9",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -853,7 +853,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "66abe741-958b-9b2e-ae56-509c85e307bd",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -866,7 +866,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "3fa8ea45-c4f9-4e71-9eba-ef17f6fdf983",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -885,7 +885,7 @@ local tbl =
 						localmapid = 791,
 						name = "Rival Wings",
 						uuid = "5c0666f9-85bf-e22a-ab86-3f12aa3de490",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -893,7 +893,7 @@ local tbl =
 			eventType = 11,
 			name = "Lj: PvP | OnMapChange",
 			uuid = "14ba2766-86e9-e977-bfb0-4f5531308d4c",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 7,
 	},
@@ -934,7 +934,7 @@ local tbl =
 						},
 						gVar = "ACR_TensorMagnum3_CD",
 						uuid = "6fd1dae5-3eae-6645-96e1-ef640a04df45",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -966,7 +966,7 @@ local tbl =
 						},
 						name = "CC Maps",
 						uuid = "46b2e6f0-876e-57d3-82e7-01a800100f20",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -977,7 +977,7 @@ local tbl =
 						conditionLua = "return ljCCData ~= nil and ljCCData.Party ~= nil and ljCCData.Enemy ~= nil",
 						name = "Table Vars Initialized",
 						uuid = "c515fd44-ae92-2226-b111-549078228028",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -985,7 +985,7 @@ local tbl =
 			eventType = 13,
 			name = "Lj: CC | GUI | Target Counter",
 			uuid = "c46a6c50-4893-54f2-852f-e3eb91b33c26",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 9,
 	},
@@ -1021,7 +1021,7 @@ local tbl =
 						},
 						name = "Add Ceruleum Fuel Draw",
 						uuid = "c457db8b-8ad3-ecb2-9907-b5af6ccbe0b8",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -1050,7 +1050,7 @@ local tbl =
 						},
 						name = "Remove Ceruleum Fuel Draw",
 						uuid = "ede511a7-85c7-ff2b-928b-df5251136434",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1069,7 +1069,7 @@ local tbl =
 						},
 						name = "Rival Wings",
 						uuid = "a1cff27a-90df-5170-aad1-656611d35225",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1082,7 +1082,7 @@ local tbl =
 						eventEntityContentID = 2009031,
 						name = "Ceruleum Tank",
 						uuid = "0ff0bc7f-d022-26db-ab80-ef9c05301c3d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1094,7 +1094,7 @@ local tbl =
 						eventArgType = 3,
 						name = "Is Visible",
 						uuid = "6c8824b3-08b2-19c7-905e-47d5f466e804",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -1102,7 +1102,7 @@ local tbl =
 			eventType = 22,
 			name = "Lj: RW | Draw | Ceruleum Fuel",
 			uuid = "e925d7ed-c3d0-9236-89f3-8ad22e6d5c85",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 10,
 	},
@@ -1133,7 +1133,7 @@ local tbl =
 						},
 						name = "Remove Fuel Draw",
 						uuid = "8812eb0f-7397-8803-89a5-9c16109e9ef2",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1153,7 +1153,7 @@ local tbl =
 						},
 						name = "Rival Wings",
 						uuid = "09786401-5797-cb2a-91ae-baf9f489033b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1166,7 +1166,7 @@ local tbl =
 						eventEntityName = "Ceruleum Tank",
 						name = "Ceruleum Tank",
 						uuid = "cdac52cd-7c41-78b2-9d92-f71ba4461c82",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -1174,7 +1174,7 @@ local tbl =
 			eventType = 6,
 			name = "Lj: RW | Draw | Ceruleum Fuel Cleanup",
 			uuid = "17cbc5e4-c83c-b096-8ac6-3b11307af967",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 11,
 	},
@@ -1210,7 +1210,7 @@ local tbl =
 						},
 						name = "Draw Enemy Mech AoE",
 						uuid = "fb011c8c-dd71-79ab-bf19-bc16e873df61",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1230,7 +1230,7 @@ local tbl =
 						},
 						name = "Rival Wings",
 						uuid = "51cd6225-2dc8-6c0f-b50b-cd24bf84d7b8",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1242,7 +1242,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Mech AoE",
 						uuid = "ba91dc59-3086-05af-b61a-71d726ea6532",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1254,7 +1254,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Enemy Caster",
 						uuid = "539e4562-d643-d2f7-ada3-d9e7116d2b9c",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -1262,7 +1262,7 @@ local tbl =
 			eventType = 18,
 			name = "Lj: RW | Draw | Enemy Mech AoEs",
 			uuid = "98cf668d-4ec2-8ff5-beb7-d498a9ff4f85",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 12,
 	},
@@ -1293,7 +1293,7 @@ local tbl =
 						},
 						name = "Draw Train Arrival",
 						uuid = "bcc58a6c-5cbc-5824-b54d-483d0b83f4d9",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -1317,7 +1317,7 @@ local tbl =
 						},
 						name = "Draw Train Departure",
 						uuid = "279d739a-e4a0-5b3a-bb22-405a58dc294b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1336,7 +1336,7 @@ local tbl =
 						},
 						name = "Hidden Gorge",
 						uuid = "37658ed1-bf4e-5a1e-99cb-da24a50033c3",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1349,7 +1349,7 @@ local tbl =
 						eventSpellID = 13198,
 						name = "Spell: Train Arrival",
 						uuid = "b410d77a-51b4-9e88-84f7-fe659b4b7c20",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1362,7 +1362,7 @@ local tbl =
 						eventSpellID = 13199,
 						name = "Spell: Train Departure",
 						uuid = "a5b0a5ae-1a29-84d5-9a14-fc244edbf38b",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -1370,7 +1370,7 @@ local tbl =
 			eventType = 2,
 			name = "Lj: RW | Draw | Train CHOO CHOO",
 			uuid = "c34faf36-8552-62f8-8234-39cd8331a859",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 13,
 	},
@@ -1396,7 +1396,7 @@ local tbl =
 						},
 						gVar = "ACR_RikuAST3_CD",
 						uuid = "1f6f7e87-d3b1-a9f2-8c05-08b710608cdd",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1411,7 +1411,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "de4e6183-498b-5312-93d1-cf10ffc99e11",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -1420,7 +1420,7 @@ local tbl =
 			eventType = 12,
 			name = "Lj: PvP | Draw | Enemies Targeting Me",
 			uuid = "82396a12-a25a-d0ce-8a9d-85182210f8e5",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 14,
 	},
@@ -1446,7 +1446,7 @@ local tbl =
 						},
 						gVar = "ACR_RikuAST3_CD",
 						uuid = "1f6f7e87-d3b1-a9f2-8c05-08b710608cdd",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1461,7 +1461,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "de4e6183-498b-5312-93d1-cf10ffc99e11",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -1470,7 +1470,7 @@ local tbl =
 			eventType = 12,
 			name = "Lj: PvP | Draw | Team Targets",
 			uuid = "5888e169-4ac7-9972-8eb0-db75099eefba",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 15,
 	},
@@ -1532,7 +1532,7 @@ local tbl =
 						gVar = "ACR_TensorMagnum3_CD",
 						name = "Melee",
 						uuid = "5971dfae-8a9f-9232-bc63-e70062583a1b",
-						version = 2.1,
+						version = 2.2,
 					},
 					inheritedIndex = 1,
 				},
@@ -1588,7 +1588,7 @@ local tbl =
 						gVar = "ACR_TensorMagnum3_CD",
 						name = "Ranged",
 						uuid = "02aee8b7-5c1e-b215-9a44-438473ca9ace",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -1612,7 +1612,7 @@ local tbl =
 						},
 						name = "Clear",
 						uuid = "90cf28b7-cf29-ecd8-a8b0-bbe7004e6411",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1627,7 +1627,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "32454d08-b746-c2ae-8ccd-ea1691ffefca",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -1641,7 +1641,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Self: No Mech",
 						uuid = "363d1656-11d0-8a6f-9b64-7c676743d496",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -1654,7 +1654,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Event In Combat",
 						uuid = "ea280700-a1ea-0dca-9480-4eec4ebb6ffa",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 3,
 				},
@@ -1667,7 +1667,7 @@ local tbl =
 						name = "Self: Melee",
 						partyTargetType = "Melee DPS",
 						uuid = "4227660e-2710-ae50-9efe-d37ab58c25d7",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 4,
 				},
@@ -1680,7 +1680,7 @@ local tbl =
 						name = "Self: Tank",
 						partyTargetType = "Tank",
 						uuid = "7a37e465-a817-342c-9a0c-83fe60333063",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 5,
 				},
@@ -1693,7 +1693,7 @@ local tbl =
 						name = "Self: Healer",
 						partyTargetType = "Healer",
 						uuid = "939c0ed2-4f31-ea28-8454-c5670bdfada4",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 6,
 				},
@@ -1706,7 +1706,7 @@ local tbl =
 						name = "Self: Ranged DPS",
 						partyTargetType = "Ranged DPS",
 						uuid = "4c7b348d-42fd-8d6e-bd55-49bf4dedda50",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 7,
 				},
@@ -1733,7 +1733,7 @@ local tbl =
 						name = "OR: Ranged Job",
 						partyTargetNumber = 0,
 						uuid = "431108f2-c9fe-141a-a280-298599203c75",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 8,
 				},
@@ -1759,7 +1759,7 @@ local tbl =
 						name = "OR: Melee Job",
 						partyTargetNumber = 0,
 						uuid = "4acb8fa5-fb8d-92df-a349-65aa9c454c18",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 9,
 				},
@@ -1768,7 +1768,7 @@ local tbl =
 			eventType = 30,
 			name = "Lj: PvP | Draw | Max Range",
 			uuid = "e3fdc640-4b68-659a-a6b5-63fb14708b84",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 16,
 	},
@@ -1794,7 +1794,7 @@ local tbl =
 						},
 						name = "Draw Friendly LB Rings",
 						uuid = "f2c684ca-d8ea-575d-b7cd-b64e03d6233d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -1813,7 +1813,7 @@ local tbl =
 						},
 						name = "Draw Enemy LB Rings",
 						uuid = "b7e6cde3-b3ac-31b7-b6ea-d3a357a02cdc",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1845,7 +1845,7 @@ local tbl =
 						},
 						name = "CC Maps",
 						uuid = "60c53620-d244-ee95-9fd1-0bb5ceedd478",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -1853,7 +1853,7 @@ local tbl =
 			eventType = 12,
 			name = "Lj: PvP | Draw | LB Gauge",
 			uuid = "86431411-6bec-8054-889d-d3b64fec1600",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 17,
 	},
@@ -1899,7 +1899,7 @@ local tbl =
 						},
 						name = "Draw Contradance",
 						uuid = "641215ac-7920-0985-8e8a-47100104258b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1914,7 +1914,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "a36ce8f5-39f1-81f1-ad70-65a9b51836dd",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -1929,7 +1929,7 @@ local tbl =
 						eventSpellID = 29432,
 						name = "Contradance",
 						uuid = "9206659c-67ab-9913-ab00-45d0f07c2241",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1943,7 +1943,7 @@ local tbl =
 						name = "Enemy",
 						partyTargetType = "Event Entity",
 						uuid = "036e6238-e032-1311-9f0b-c961c5a298d3",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -1951,7 +1951,7 @@ local tbl =
 			eventType = 2,
 			name = "Lj: PvP | Draw | Contradance",
 			uuid = "bd08831f-0735-6529-b6db-dd2daaebc647",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1965,7 +1965,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "data.ljLbDraws = data.ljLbDraws or {}\nlocal state = data.ljLbDraws\nlocal id = eventArgs.entityID\nlocal drawer = TensorCore.getCachedDrawer(0x330000FF, nil, 0x330000FF, 0xFF0000FF, 2)\nlocal x, y, z = eventArgs.castPosX, eventArgs.castPosY, eventArgs.castPosZ\n\n-- 29267 relocates the barrier without resetting its 15s duration\nif eventArgs.spellID == 29267 and state[id] and drawer:updateTimedCircle(state[id], nil, x, y, z) then\n    self.used = true\n    return\nend\n\nif state[id] then\n    Argus.deleteTimedShape(state[id])\nend\n\nstate[id] = drawer:addTimedCircle(15000, x, y, z, 5)\n\nself.used = true",
+						actionLua = "data.ljLbDraws = data.ljLbDraws or {}\nlocal state = data.ljLbDraws\nlocal id = eventArgs.entityID\nlocal friendly = TensorCore.mGetEntity(id).pvpteam == TensorCore.mGetPlayer().pvpteam\nlocal drawer\nif friendly then\n    drawer = TensorCore.getCachedDrawer(0x3300FF00, nil, 0x3300FF00, 0xFF00FF00, 2)\nelse\n    drawer = TensorCore.getCachedDrawer(0x330000FF, nil, 0x330000FF, 0xFF0000FF, 2)\nend\nlocal x, y, z = eventArgs.castPosX, eventArgs.castPosY, eventArgs.castPosZ\n\n-- 29267 relocates the barrier without resetting its 15s duration\nif eventArgs.spellID == 29267 and state[id] and drawer:updateTimedCircle(state[id], nil, x, y, z) then\n    self.used = true\n    return\nend\n\nif state[id] then\n    Argus.deleteTimedShape(state[id])\nend\n\nstate[id] = drawer:addTimedCircle(15000, x, y, z, 5)\n\nself.used = true",
 						conditions = 
 						{
 							
@@ -1983,30 +1983,10 @@ local tbl =
 								"66c64922-6cfe-c3e8-a4e8-d0e9bfeab4ef",
 								true,
 							},
-							
-							{
-								"ac111ba7-0c5c-0187-9f64-822464b46fcc",
-								true,
-							},
-							
-							{
-								"c9eddc35-eb79-bd19-b89d-1bed9df0fd91",
-								true,
-							},
-							
-							{
-								"ac111ba7-0c5c-0187-9f64-822464b46fcc",
-								true,
-							},
-							
-							{
-								"66c64922-6cfe-c3e8-a4e8-d0e9bfeab4ef",
-								true,
-							},
 						},
 						name = "Draw - Mesotes",
 						uuid = "3baa6b43-8e19-e790-89fc-0276afa269c2",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2021,7 +2001,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "ac111ba7-0c5c-0187-9f64-822464b46fcc",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -2040,7 +2020,7 @@ local tbl =
 							29267,
 						},
 						uuid = "c9eddc35-eb79-bd19-b89d-1bed9df0fd91",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2048,11 +2028,11 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.entityID)\n\nreturn ent ~= nil and ent.pvpteam ~= TensorCore.mGetPlayer().pvpteam",
+						conditionLua = "return TensorCore.mGetEntity(eventArgs.entityID) ~= nil",
 						dequeueIfLuaFalse = true,
-						name = "Enemy",
+						name = "Caster Exists",
 						uuid = "66c64922-6cfe-c3e8-a4e8-d0e9bfeab4ef",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -2060,7 +2040,7 @@ local tbl =
 			eventType = 2,
 			name = "Lj: PvP | Draw | Mesotes",
 			uuid = "c2b7b031-1adb-a6a6-ae7e-2e6d468d0233",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 20,
 	},
@@ -2116,7 +2096,7 @@ local tbl =
 						},
 						name = "Draw - Relentless Rush",
 						uuid = "c12909e6-ccb3-f3ac-918e-510582d01f43",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2131,7 +2111,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "da1c9c63-4d72-755b-b34a-81be3089d05f",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -2145,7 +2125,7 @@ local tbl =
 						eventSpellID = 29130,
 						name = "Relentless Rush",
 						uuid = "37da88f4-20a6-6bc3-a0e8-571eadaa0d3c",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2157,7 +2137,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Enemy",
 						uuid = "a139557f-b27d-986c-b76d-253924899bf0",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -2165,7 +2145,7 @@ local tbl =
 			eventType = 2,
 			name = "Lj: PvP | Draw | Relentless Rush",
 			uuid = "7e091bf3-71fa-3dbf-a145-4b8242e62857",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2200,7 +2180,7 @@ local tbl =
 						},
 						name = "Draw - Megaflare",
 						uuid = "d61a443c-c67e-d408-9a3c-261c30b09e3b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2215,7 +2195,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "5379a380-d177-fc0d-8778-e204a8d787c3",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -2229,7 +2209,7 @@ local tbl =
 						eventEntityContentID = 6566,
 						name = "Demi-Bahamut",
 						uuid = "01bcc63a-caf9-a228-89a5-59480e9e8ed2",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2241,7 +2221,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Enemy",
 						uuid = "6dcd4dd7-2ed5-c1c0-ab59-ee3e3741cf1d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -2249,7 +2229,7 @@ local tbl =
 			eventType = 5,
 			name = "Lj: PvP | Draw | Megaflare",
 			uuid = "e0172c2b-61cd-0155-b207-5b409c2d3290",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2345,7 +2325,7 @@ local tbl =
 						gVar = "ACR_TensorMagnum3_CD",
 						ignoreWeaveRules = true,
 						uuid = "55858f2c-b6a7-2966-9fc5-385f1602b076",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -2410,7 +2390,7 @@ local tbl =
 						gVar = "ACR_TensorMagnum3_CD",
 						ignoreWeaveRules = true,
 						uuid = "8abedd15-bb7b-ccf7-81c9-1ee2424eee2c",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2431,7 +2411,7 @@ local tbl =
 						localmapid = 791,
 						name = "Rival Wings",
 						uuid = "49c5c323-ea4f-95fa-9da9-99273e6c5828",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2443,7 +2423,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "00bf10ee-435c-a2e8-aa70-61cb7f9173da",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -2456,7 +2436,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Enemy Caster",
 						uuid = "0a9a9b80-b2fe-48c4-8fb5-4e6644d19449",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 3,
 				},
@@ -2469,7 +2449,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Laser X Sword",
 						uuid = "8ed7ada0-02ac-6db7-9865-f2bc2bc8812f",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 4,
 				},
@@ -2482,7 +2462,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Flarethrower",
 						uuid = "93661930-7e95-f135-ae32-729ef95cf4f7",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 5,
 				},
@@ -2494,7 +2474,7 @@ local tbl =
 						conditionLua = "local runSpeed = 6\nlocal reactionTime = 0.75\n\nlocal player = TensorCore.mGetPlayer()\nif TensorCore.hasAnyBuff(player.id, 1343, 1344, 1345, 1348, 3219) then\n    return false\nend\n\nlocal dist = TensorCore.getDistance2d(eventArgs, player.pos)\nlocal headingToPlayer = TensorCore.getHeadingToTarget(eventArgs, player.pos)\nlocal angleDiff = math.abs((headingToPlayer - eventArgs.heading + math.pi) % (math.pi * 2) - math.pi)\nlocal sideExit = dist * math.sin(math.max(0, math.pi / 4 - angleDiff))\nlocal exitDistance = math.min(eventArgs.aoeLength - dist, sideExit) + player.hitradius\nlocal speed = math.max(TensorCore.getEntitySpeed(player), runSpeed)\n\nreturn exitDistance <= speed * (eventArgs.duration - reactionTime)",
 						name = "Flarethrower: Can Walk Out",
 						uuid = "7e8e689a-d0b2-931c-b53f-03269b7ccfa2",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 6,
 				},
@@ -2507,7 +2487,7 @@ local tbl =
 						conditionType = 10,
 						name = "Self: Standard-issue Elixir",
 						uuid = "85afd386-c483-5ef5-af5c-38c3daa07c57",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 7,
 				},
@@ -2521,7 +2501,7 @@ local tbl =
 						hpValue = 99,
 						name = "Self: HP <= 99%",
 						uuid = "b3c626b9-b3b5-7fb5-a674-7527b4180cce",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2533,7 +2513,7 @@ local tbl =
 						category = "Self",
 						name = "Self: No Guard",
 						uuid = "98713046-bee7-6709-9d5f-ab10a5ff8772",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -2541,7 +2521,7 @@ local tbl =
 			eventType = 18,
 			name = "Lj: RW | Defensives",
 			uuid = "777258da-b427-f2e9-9cdf-6cf8ad56ecee",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 24,
 	},
@@ -2594,7 +2574,7 @@ local tbl =
 						setTarget = true,
 						targetType = "Detection Target",
 						uuid = "a1983fd2-a320-c9c7-812f-7f2e1459d10f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2615,7 +2595,7 @@ local tbl =
 						localmapid = 791,
 						name = "Rival Wings",
 						uuid = "54ea9b6d-dfe0-c578-9220-4f22e1b295db",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -2628,7 +2608,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "0179d548-ccb7-0218-b24a-63fb55c4a810",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -2642,7 +2622,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Self: No Mech",
 						uuid = "4fb06c9f-685d-a42b-9e14-edea0ba9ca03",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 3,
 				},
@@ -2653,7 +2633,7 @@ local tbl =
 						buffID = 1420,
 						name = "Target: Mech",
 						uuid = "3ccdf6f5-0c3b-1fb4-bc69-3ca2918bc734",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 4,
 				},
@@ -2665,7 +2645,7 @@ local tbl =
 						conditionType = 7,
 						name = "Target: Standard-issue Elixir",
 						uuid = "ea66ad84-21d0-9e10-b11b-7ed9440de3ed",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 5,
 				},
@@ -2678,7 +2658,7 @@ local tbl =
 						name = "Enemy: Mech",
 						partyTargetType = "Detection Target",
 						uuid = "5f95584e-fe27-d891-a62f-71877b83c513",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 6,
 				},
@@ -2693,7 +2673,7 @@ local tbl =
 						name = "Range: <= 5y",
 						partyTargetType = "Detection Target",
 						uuid = "12cb703f-7edc-62f4-81da-2441a208ef68",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 7,
 				},
@@ -2706,7 +2686,7 @@ local tbl =
 						name = "Enemy: LoS",
 						partyTargetSubType = 1,
 						uuid = "348c08fd-3c37-8b9c-a8b5-ef766204d5a4",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 8,
 				},
@@ -2719,7 +2699,7 @@ local tbl =
 						name = "Self: Melee",
 						partyTargetType = "Melee DPS",
 						uuid = "fb247149-44a9-16c4-9ca5-57e0c26d9e23",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 9,
 				},
@@ -2732,7 +2712,7 @@ local tbl =
 						name = "Self: Tank",
 						partyTargetType = "Tank",
 						uuid = "87edc132-cf39-f4b9-81db-89a53b90bbfa",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 10,
 				},
@@ -2745,7 +2725,7 @@ local tbl =
 						name = "Self: Ranged DPS",
 						partyTargetType = "Ranged DPS",
 						uuid = "d42e2294-dca7-4999-a536-ad2168a82562",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 11,
 				},
@@ -2758,7 +2738,7 @@ local tbl =
 						name = "Self: Healer",
 						partyTargetType = "Healer",
 						uuid = "4af657c5-07e0-c459-bf9b-1502d178399d",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 12,
 				},
@@ -2784,7 +2764,7 @@ local tbl =
 						name = "OR: Melee Job",
 						partyTargetNumber = 0,
 						uuid = "8058a8ef-5028-a3cc-8dec-cec610d4a758",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 13,
 				},
@@ -2810,7 +2790,7 @@ local tbl =
 						name = "OR: Ranged Job",
 						partyTargetNumber = 0,
 						uuid = "164e6d5d-7cf5-f66a-8527-09d7493e5fd9",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 14,
 				},
@@ -2836,17 +2816,12 @@ local tbl =
 								"348c08fd-3c37-8b9c-a8b5-ef766204d5a4",
 								true,
 							},
-							
-							{
-								"8058a8ef-5028-a3cc-8dec-cec610d4a758",
-								true,
-							},
 						},
 						filterTargetType = "ContentID",
 						name = "F - Melee",
 						partyTargetContentID = 0,
 						uuid = "3b895bed-dfb5-e3c9-9eb8-e32fad389d3a",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 15,
 				},
@@ -2872,17 +2847,12 @@ local tbl =
 								"348c08fd-3c37-8b9c-a8b5-ef766204d5a4",
 								true,
 							},
-							
-							{
-								"164e6d5d-7cf5-f66a-8527-09d7493e5fd9",
-								true,
-							},
 						},
 						filterTargetType = "ContentID",
 						name = "F - Ranged",
 						partyTargetContentID = 0,
 						uuid = "9be6f474-9188-bdfd-bd36-16170fd5c1df",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 16,
 				},
@@ -2897,7 +2867,7 @@ local tbl =
 						name = "Range: <= 24y",
 						partyTargetType = "Detection Target",
 						uuid = "c83683ef-d480-14cd-b02c-241a798bb2ec",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2909,7 +2879,55 @@ local tbl =
 						{
 							
 							{
+								"0511fb59-76e4-2ade-a520-c93182868945",
+								true,
+							},
+							
+							{
+								"59998cdc-7540-99c2-83e7-638eaa88044e",
+								true,
+							},
+						},
+						matchAnyBuff = true,
+						partyTargetNumber = 0,
+						uuid = "d57eaa28-6811-c502-b6fa-daeeb4623c95",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Filter",
+						conditions = 
+						{
+							
+							{
+								"8058a8ef-5028-a3cc-8dec-cec610d4a758",
+								true,
+							},
+							
+							{
 								"3b895bed-dfb5-e3c9-9eb8-e32fad389d3a",
+								true,
+							},
+						},
+						name = "Melee: Job + Target",
+						partyTargetNumber = 0,
+						uuid = "0511fb59-76e4-2ade-a520-c93182868945",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Filter",
+						conditions = 
+						{
+							
+							{
+								"164e6d5d-7cf5-f66a-8527-09d7493e5fd9",
 								true,
 							},
 							
@@ -2918,10 +2936,10 @@ local tbl =
 								true,
 							},
 						},
-						matchAnyBuff = true,
+						name = "Ranged: Job + Target",
 						partyTargetNumber = 0,
-						uuid = "d57eaa28-6811-c502-b6fa-daeeb4623c95",
-						version = 3,
+						uuid = "59998cdc-7540-99c2-83e7-638eaa88044e",
+						version = 5,
 					},
 				},
 			},
@@ -2929,7 +2947,7 @@ local tbl =
 			name = "Lj: RW | Target | Mechs",
 			throttleTime = 1500,
 			uuid = "d27f6f56-9a8a-455c-89a6-0adaa21e0a86",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 25,
 	},
@@ -2978,7 +2996,7 @@ local tbl =
 						targetContentID = 7906,
 						targetType = "Detection Target",
 						uuid = "a1983fd2-a320-c9c7-812f-7f2e1459d10f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2999,7 +3017,7 @@ local tbl =
 						localmapid = 791,
 						name = "Rival Wings",
 						uuid = "54ea9b6d-dfe0-c578-9220-4f22e1b295db",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -3012,7 +3030,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "c8f59f34-8cc0-6795-88e5-dde808ffb454",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -3026,7 +3044,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Self: No Mech",
 						uuid = "4fb06c9f-685d-a42b-9e14-edea0ba9ca03",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 3,
 				},
@@ -3039,7 +3057,7 @@ local tbl =
 						contentid = 7906,
 						name = "Target: Goblin Merc",
 						uuid = "7a4273c9-4cbd-c00f-92e0-b78b0e04389f",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 4,
 				},
@@ -3052,7 +3070,7 @@ local tbl =
 						name = "Enemy: LoS",
 						partyTargetSubType = 1,
 						uuid = "348c08fd-3c37-8b9c-a8b5-ef766204d5a4",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 5,
 				},
@@ -3067,7 +3085,7 @@ local tbl =
 						name = "Range: <= 5y",
 						partyTargetType = "Detection Target",
 						uuid = "12cb703f-7edc-62f4-81da-2441a208ef68",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 6,
 				},
@@ -3080,7 +3098,7 @@ local tbl =
 						name = "Self: Melee",
 						partyTargetType = "Melee DPS",
 						uuid = "fb247149-44a9-16c4-9ca5-57e0c26d9e23",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 7,
 				},
@@ -3093,7 +3111,7 @@ local tbl =
 						name = "Self: Tank",
 						partyTargetType = "Tank",
 						uuid = "87edc132-cf39-f4b9-81db-89a53b90bbfa",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 8,
 				},
@@ -3106,7 +3124,7 @@ local tbl =
 						name = "Self: Ranged DPS",
 						partyTargetType = "Ranged DPS",
 						uuid = "d42e2294-dca7-4999-a536-ad2168a82562",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 9,
 				},
@@ -3119,7 +3137,7 @@ local tbl =
 						name = "Self: Healer",
 						partyTargetType = "Healer",
 						uuid = "4af657c5-07e0-c459-bf9b-1502d178399d",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 10,
 				},
@@ -3145,7 +3163,7 @@ local tbl =
 						name = "OR: Melee Job",
 						partyTargetNumber = 0,
 						uuid = "8058a8ef-5028-a3cc-8dec-cec610d4a758",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 11,
 				},
@@ -3171,7 +3189,7 @@ local tbl =
 						name = "OR: Ranged Job",
 						partyTargetNumber = 0,
 						uuid = "164e6d5d-7cf5-f66a-8527-09d7493e5fd9",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 12,
 				},
@@ -3184,17 +3202,12 @@ local tbl =
 						{
 							
 							{
-								"348c08fd-3c37-8b9c-a8b5-ef766204d5a4",
-								true,
-							},
-							
-							{
 								"12cb703f-7edc-62f4-81da-2441a208ef68",
 								true,
 							},
 							
 							{
-								"8058a8ef-5028-a3cc-8dec-cec610d4a758",
+								"348c08fd-3c37-8b9c-a8b5-ef766204d5a4",
 								true,
 							},
 						},
@@ -3202,7 +3215,7 @@ local tbl =
 						name = "F - Melee",
 						partyTargetContentID = 7906,
 						uuid = "3b895bed-dfb5-e3c9-9eb8-e32fad389d3a",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 13,
 				},
@@ -3215,17 +3228,12 @@ local tbl =
 						{
 							
 							{
-								"348c08fd-3c37-8b9c-a8b5-ef766204d5a4",
-								true,
-							},
-							
-							{
 								"c83683ef-d480-14cd-b02c-241a798bb2ec",
 								true,
 							},
 							
 							{
-								"164e6d5d-7cf5-f66a-8527-09d7493e5fd9",
+								"348c08fd-3c37-8b9c-a8b5-ef766204d5a4",
 								true,
 							},
 						},
@@ -3233,7 +3241,7 @@ local tbl =
 						name = "F - Ranged",
 						partyTargetContentID = 7906,
 						uuid = "9be6f474-9188-bdfd-bd36-16170fd5c1df",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 14,
 				},
@@ -3248,7 +3256,7 @@ local tbl =
 						name = "Range: <= 24y",
 						partyTargetType = "Detection Target",
 						uuid = "c83683ef-d480-14cd-b02c-241a798bb2ec",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3260,7 +3268,31 @@ local tbl =
 						{
 							
 							{
-								"9be6f474-9188-bdfd-bd36-16170fd5c1df",
+								"c2824748-3ad1-1ce3-80db-f11c8fe5e537",
+								true,
+							},
+							
+							{
+								"b0e09f8f-d2ee-913a-ab72-d88b97df4009",
+								true,
+							},
+						},
+						matchAnyBuff = true,
+						partyTargetNumber = 0,
+						uuid = "d57eaa28-6811-c502-b6fa-daeeb4623c95",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Filter",
+						conditions = 
+						{
+							
+							{
+								"8058a8ef-5028-a3cc-8dec-cec610d4a758",
 								true,
 							},
 							
@@ -3269,10 +3301,34 @@ local tbl =
 								true,
 							},
 						},
-						matchAnyBuff = true,
+						name = "Melee: Job + Target",
 						partyTargetNumber = 0,
-						uuid = "d57eaa28-6811-c502-b6fa-daeeb4623c95",
-						version = 3,
+						uuid = "b0e09f8f-d2ee-913a-ab72-d88b97df4009",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Filter",
+						conditions = 
+						{
+							
+							{
+								"164e6d5d-7cf5-f66a-8527-09d7493e5fd9",
+								true,
+							},
+							
+							{
+								"9be6f474-9188-bdfd-bd36-16170fd5c1df",
+								true,
+							},
+						},
+						name = "Ranged: Job + Target",
+						partyTargetNumber = 0,
+						uuid = "c2824748-3ad1-1ce3-80db-f11c8fe5e537",
+						version = 5,
 					},
 				},
 			},
@@ -3280,7 +3336,7 @@ local tbl =
 			name = "Lj: RW | Target | Goblin Merc",
 			throttleTime = 1500,
 			uuid = "0ec88ca0-cdf4-d740-bb3d-e1df624ccaaf",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 26,
 	},
@@ -3317,7 +3373,7 @@ local tbl =
 						name = "Untarget",
 						untarget = true,
 						uuid = "6262c97b-ff70-0da6-a8ac-c3296ae7e370",
-						version = 2.1,
+						version = 2.2,
 					},
 					inheritedIndex = 1,
 				},
@@ -3354,7 +3410,7 @@ local tbl =
 						setTarget = true,
 						targetType = "Detection Target",
 						uuid = "aff173fd-ed5b-a20e-b718-c4e9abd271e3",
-						version = 2.1,
+						version = 2.2,
 					},
 					inheritedIndex = 2,
 				},
@@ -3370,7 +3426,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "21f92df0-2f0c-c6c3-b0c5-f690574a3461",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -3383,7 +3439,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "56567c6a-bd47-599a-a8d6-95b3de8074b4",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -3394,7 +3450,7 @@ local tbl =
 						buffID = 1240,
 						name = "Target: Chiten Buff",
 						uuid = "9ce74680-c33b-a114-b33e-a1e5bbfa3022",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 3,
 				},
@@ -3418,7 +3474,7 @@ local tbl =
 						matchAnyBuff = true,
 						name = "Target: Buff Check",
 						uuid = "f11d1d88-6957-f1a5-bde9-649984b4286a",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 4,
 				},
@@ -3443,7 +3499,7 @@ local tbl =
 						name = "Enemy: Missing Buffs",
 						partyTargetType = "Detection Target",
 						uuid = "70c101e2-7460-63c7-937f-4cda49a9f928",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 5,
 				},
@@ -3456,7 +3512,7 @@ local tbl =
 						name = "Enemy: LoS",
 						partyTargetSubType = 1,
 						uuid = "c7bdd70a-1c17-55fe-a61f-29ba667e1bd5",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 6,
 				},
@@ -3471,7 +3527,7 @@ local tbl =
 						name = "Range: <= 5y",
 						partyTargetType = "Detection Target",
 						uuid = "06cf3b41-91e0-3589-98d8-a44727e7e19a",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 7,
 				},
@@ -3486,7 +3542,7 @@ local tbl =
 						name = "Range: <= 24y",
 						partyTargetType = "Detection Target",
 						uuid = "8fca4b64-909e-c8a6-8d20-48da6a238c8e",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 8,
 				},
@@ -3499,7 +3555,7 @@ local tbl =
 						name = "Self: Melee",
 						partyTargetType = "Melee DPS",
 						uuid = "20757ad2-e20f-5bb6-b669-4d2ec1f61edb",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 9,
 				},
@@ -3512,7 +3568,7 @@ local tbl =
 						name = "Self: Tank",
 						partyTargetType = "Tank",
 						uuid = "e4f0d6aa-857d-e0e4-a441-b12432512d1a",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 10,
 				},
@@ -3525,7 +3581,7 @@ local tbl =
 						name = "Self: Healer",
 						partyTargetType = "Healer",
 						uuid = "a21b4b50-7cd9-cb3b-a5c5-bfc2754283b0",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 11,
 				},
@@ -3538,7 +3594,7 @@ local tbl =
 						name = "Self: Ranged DPS",
 						partyTargetType = "Ranged DPS",
 						uuid = "60f06f68-4c61-ef51-8857-3f7ac8f62357",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 12,
 				},
@@ -3564,7 +3620,7 @@ local tbl =
 						name = "OR: Melee Job",
 						partyTargetNumber = 0,
 						uuid = "709aa939-12be-148d-ab53-6e9ea4f0cdc5",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 13,
 				},
@@ -3590,7 +3646,7 @@ local tbl =
 						name = "OR: Ranged Job",
 						partyTargetNumber = 0,
 						uuid = "cb46ece9-6f8b-5d4f-bdb1-520c8d2ed0c8",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 14,
 				},
@@ -3603,6 +3659,11 @@ local tbl =
 						{
 							
 							{
+								"06cf3b41-91e0-3589-98d8-a44727e7e19a",
+								true,
+							},
+							
+							{
 								"70c101e2-7460-63c7-937f-4cda49a9f928",
 								true,
 							},
@@ -3611,22 +3672,12 @@ local tbl =
 								"c7bdd70a-1c17-55fe-a61f-29ba667e1bd5",
 								true,
 							},
-							
-							{
-								"06cf3b41-91e0-3589-98d8-a44727e7e19a",
-								true,
-							},
-							
-							{
-								"709aa939-12be-148d-ab53-6e9ea4f0cdc5",
-								true,
-							},
 						},
 						filterTargetType = "ContentID",
 						name = "F - Melee",
 						partyTargetContentID = 0,
 						uuid = "91423c71-20eb-c4aa-b9bb-e92d20dd4b46",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 15,
 				},
@@ -3639,6 +3690,11 @@ local tbl =
 						{
 							
 							{
+								"8fca4b64-909e-c8a6-8d20-48da6a238c8e",
+								true,
+							},
+							
+							{
 								"70c101e2-7460-63c7-937f-4cda49a9f928",
 								true,
 							},
@@ -3647,22 +3703,12 @@ local tbl =
 								"c7bdd70a-1c17-55fe-a61f-29ba667e1bd5",
 								true,
 							},
-							
-							{
-								"8fca4b64-909e-c8a6-8d20-48da6a238c8e",
-								true,
-							},
-							
-							{
-								"cb46ece9-6f8b-5d4f-bdb1-520c8d2ed0c8",
-								true,
-							},
 						},
 						filterTargetType = "ContentID",
 						name = "F - Ranged",
 						partyTargetContentID = 0,
 						uuid = "5376f4e9-a6e1-b9a6-84fe-fc847544cba0",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3674,7 +3720,55 @@ local tbl =
 						{
 							
 							{
+								"ef595f1a-6b13-ecd5-9f9a-c2381e7e5d62",
+								true,
+							},
+							
+							{
+								"da5af61c-5bba-93d8-a909-240845c3741f",
+								true,
+							},
+						},
+						matchAnyBuff = true,
+						partyTargetNumber = 0,
+						uuid = "098bebc0-4fe7-b482-af45-c948beb06d75",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Filter",
+						conditions = 
+						{
+							
+							{
+								"709aa939-12be-148d-ab53-6e9ea4f0cdc5",
+								true,
+							},
+							
+							{
 								"91423c71-20eb-c4aa-b9bb-e92d20dd4b46",
+								true,
+							},
+						},
+						name = "Melee: Job + Target",
+						partyTargetNumber = 0,
+						uuid = "ef595f1a-6b13-ecd5-9f9a-c2381e7e5d62",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Filter",
+						conditions = 
+						{
+							
+							{
+								"cb46ece9-6f8b-5d4f-bdb1-520c8d2ed0c8",
 								true,
 							},
 							
@@ -3683,17 +3777,17 @@ local tbl =
 								true,
 							},
 						},
-						matchAnyBuff = true,
+						name = "Ranged: Job + Target",
 						partyTargetNumber = 0,
-						uuid = "098bebc0-4fe7-b482-af45-c948beb06d75",
-						version = 3,
+						uuid = "da5af61c-5bba-93d8-a909-240845c3741f",
+						version = 5,
 					},
 				},
 			},
 			displayPath = "Combat",
 			name = "Lj: PvP | Target | Bad Buffs",
 			uuid = "374bd26d-c4ea-e88e-a601-1da2cb34a2b6",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 27,
 	},
@@ -3712,6 +3806,11 @@ local tbl =
 						{
 							
 							{
+								"894196bd-bce2-fdf4-baa0-c52996ff6b0b",
+								true,
+							},
+							
+							{
 								"21f92df0-2f0c-c6c3-b0c5-f690574a3461",
 								true,
 							},
@@ -3722,16 +3821,31 @@ local tbl =
 							},
 							
 							{
+								"2338b6dc-48eb-29df-87cf-fefd833e9571",
+								true,
+							},
+							
+							{
+								"f11d1d88-6957-f1a5-bde9-649984b4286a",
+								true,
+							},
+							
+							{
 								"44128d03-06b0-14d1-9fc0-82ce4f605a75",
+								true,
+							},
+							
+							{
+								"e9f51453-ac9a-e48a-b412-f6ab1751630d",
 								true,
 							},
 						},
 						gVar = "ACR_TensorMagnum3_CD",
 						name = "Retarget",
 						setTarget = true,
-						targetType = "Detection Target",
+						targetType = "Event Entity",
 						uuid = "cbb346a8-e89f-b9bb-bc7f-114284b9dab9",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3741,14 +3855,28 @@ local tbl =
 				{
 					data = 
 					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 29055,
+						name = "Spell: Standard-issue Elixir",
+						uuid = "894196bd-bce2-fdf4-baa0-c52996ff6b0b",
+						version = 5,
+					},
+					inheritedIndex = 1,
+				},
+				
+				{
+					data = 
+					{
 						category = "Lua",
 						conditionLua = "return TensorCore.isPVPMap()",
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "21f92df0-2f0c-c6c3-b0c5-f690574a3461",
-						version = 3,
+						version = 5,
 					},
-					inheritedIndex = 1,
+					inheritedIndex = 2,
 				},
 				
 				{
@@ -3759,22 +3887,22 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "0efbcdc5-3297-65f0-aa91-e0abdc8dc600",
-						version = 3,
+						version = 5,
 					},
-					inheritedIndex = 2,
+					inheritedIndex = 3,
 				},
 				
 				{
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.detectionTargetID)\nlocal player = TensorCore.mGetPlayer()\n\nreturn ent ~= nil and ent.pvpteam ~= player.pvpteam and ent.los2\n",
-						name = "Enemy: Line of Sight",
+						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.entityID)\nreturn ent ~= nil and ent.los2",
+						name = "Enemy: LoS",
 						partyTargetSubType = 1,
 						uuid = "e9f51453-ac9a-e48a-b412-f6ab1751630d",
-						version = 3,
+						version = 5,
 					},
-					inheritedIndex = 3,
+					inheritedIndex = 4,
 				},
 				
 				{
@@ -3794,25 +3922,10 @@ local tbl =
 						eventArgType = 2,
 						eventSpellID = 29055,
 						matchAnyBuff = true,
-						name = "Enemy: Standard-issue Elixir",
-						partyTargetType = "Detection Target",
+						name = "Enemy: Still Channeling",
+						partyTargetType = "Event Entity",
 						uuid = "f11d1d88-6957-f1a5-bde9-649984b4286a",
-						version = 3,
-					},
-					inheritedIndex = 4,
-				},
-				
-				{
-					data = 
-					{
-						category = "Party",
-						comparator = 2,
-						conditionType = 4,
-						inRangeValue = 5,
-						name = "Range: <= 5y",
-						partyTargetType = "Detection Target",
-						uuid = "7ea4c04e-7657-20f1-8ac2-2f184323840e",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 5,
 				},
@@ -3823,13 +3936,28 @@ local tbl =
 						category = "Party",
 						comparator = 2,
 						conditionType = 4,
-						inRangeValue = 24,
-						name = "Range: <= 24y",
-						partyTargetType = "Detection Target",
-						uuid = "9f7e6c01-5044-e326-92de-c171a44362d0",
-						version = 3,
+						inRangeValue = 5,
+						name = "Range: <= 5y",
+						partyTargetType = "Event Entity",
+						uuid = "7ea4c04e-7657-20f1-8ac2-2f184323840e",
+						version = 5,
 					},
 					inheritedIndex = 6,
+				},
+				
+				{
+					data = 
+					{
+						category = "Party",
+						comparator = 2,
+						conditionType = 4,
+						inRangeValue = 24,
+						name = "Range: <= 24y",
+						partyTargetType = "Event Entity",
+						uuid = "9f7e6c01-5044-e326-92de-c171a44362d0",
+						version = 5,
+					},
+					inheritedIndex = 7,
 				},
 				
 				{
@@ -3840,9 +3968,9 @@ local tbl =
 						name = "Self: Melee",
 						partyTargetType = "Melee DPS",
 						uuid = "0bc9db10-c3f9-2b89-b7f5-f76a6f6f9e0d",
-						version = 3,
+						version = 5,
 					},
-					inheritedIndex = 7,
+					inheritedIndex = 8,
 				},
 				
 				{
@@ -3853,9 +3981,9 @@ local tbl =
 						name = "Self: Tank",
 						partyTargetType = "Tank",
 						uuid = "b52779d9-20b9-364e-b8cb-61c0038a2c30",
-						version = 3,
+						version = 5,
 					},
-					inheritedIndex = 8,
+					inheritedIndex = 9,
 				},
 				
 				{
@@ -3866,9 +3994,9 @@ local tbl =
 						name = "Self: Healer",
 						partyTargetType = "Healer",
 						uuid = "8863a6f8-13cc-c1d2-8da5-15854a7da04f",
-						version = 3,
+						version = 5,
 					},
-					inheritedIndex = 9,
+					inheritedIndex = 10,
 				},
 				
 				{
@@ -3879,9 +4007,9 @@ local tbl =
 						name = "Self: Ranged DPS",
 						partyTargetType = "Ranged DPS",
 						uuid = "a5fb294d-aeb6-cb8f-bbfd-8d166f15806b",
-						version = 3,
+						version = 5,
 					},
-					inheritedIndex = 10,
+					inheritedIndex = 11,
 				},
 				
 				{
@@ -3905,9 +4033,9 @@ local tbl =
 						name = "OR: Melee Job",
 						partyTargetNumber = 0,
 						uuid = "f59c9443-2149-a213-b825-b88c260d88e6",
-						version = 3,
+						version = 5,
 					},
-					inheritedIndex = 11,
+					inheritedIndex = 12,
 				},
 				
 				{
@@ -3931,43 +4059,7 @@ local tbl =
 						name = "OR: Ranged Job",
 						partyTargetNumber = 0,
 						uuid = "0dac3633-946e-ef62-9271-cea7e0939d90",
-						version = 3,
-					},
-					inheritedIndex = 12,
-				},
-				
-				{
-					data = 
-					{
-						category = "Filter",
-						conditions = 
-						{
-							
-							{
-								"f11d1d88-6957-f1a5-bde9-649984b4286a",
-								true,
-							},
-							
-							{
-								"7ea4c04e-7657-20f1-8ac2-2f184323840e",
-								true,
-							},
-							
-							{
-								"e9f51453-ac9a-e48a-b412-f6ab1751630d",
-								true,
-							},
-							
-							{
-								"f59c9443-2149-a213-b825-b88c260d88e6",
-								true,
-							},
-						},
-						filterTargetType = "ContentID",
-						name = "F - Melee",
-						partyTargetContentID = 0,
-						uuid = "b03b0218-33d6-c1fc-a774-355d1e5b9d0c",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 13,
 				},
@@ -3980,30 +4072,32 @@ local tbl =
 						{
 							
 							{
-								"f11d1d88-6957-f1a5-bde9-649984b4286a",
+								"d46bfdb1-20ba-8eba-9dba-8ad53383d570",
 								true,
 							},
 							
 							{
-								"9f7e6c01-5044-e326-92de-c171a44362d0",
-								true,
-							},
-							
-							{
-								"e9f51453-ac9a-e48a-b412-f6ab1751630d",
-								true,
-							},
-							
-							{
-								"0dac3633-946e-ef62-9271-cea7e0939d90",
+								"28d3b865-ce74-c178-8e9e-10fd280a34e0",
 								true,
 							},
 						},
-						filterTargetType = "ContentID",
-						name = "F - Ranged",
-						partyTargetContentID = 0,
-						uuid = "f3b145fa-9220-6d28-91c8-d14e993036bf",
-						version = 3,
+						matchAnyBuff = true,
+						name = "OR: In Range",
+						partyTargetNumber = 0,
+						uuid = "44128d03-06b0-14d1-9fc0-82ce4f605a75",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.entityID)\nreturn ent ~= nil and ent.pvpteam ~= nil and ent.pvpteam ~= TensorCore.mGetPlayer().pvpteam",
+						dequeueIfLuaFalse = true,
+						name = "Enemy Team",
+						uuid = "2338b6dc-48eb-29df-87cf-fefd833e9571",
+						version = 5,
 					},
 				},
 				
@@ -4015,26 +4109,52 @@ local tbl =
 						{
 							
 							{
-								"b03b0218-33d6-c1fc-a774-355d1e5b9d0c",
+								"f59c9443-2149-a213-b825-b88c260d88e6",
 								true,
 							},
 							
 							{
-								"f3b145fa-9220-6d28-91c8-d14e993036bf",
+								"7ea4c04e-7657-20f1-8ac2-2f184323840e",
 								true,
 							},
 						},
-						matchAnyBuff = true,
+						name = "Melee: <= 5y",
 						partyTargetNumber = 0,
-						uuid = "44128d03-06b0-14d1-9fc0-82ce4f605a75",
-						version = 3,
+						uuid = "d46bfdb1-20ba-8eba-9dba-8ad53383d570",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Filter",
+						conditions = 
+						{
+							
+							{
+								"0dac3633-946e-ef62-9271-cea7e0939d90",
+								true,
+							},
+							
+							{
+								"9f7e6c01-5044-e326-92de-c171a44362d0",
+								true,
+							},
+						},
+						name = "Ranged: <= 24y",
+						partyTargetNumber = 0,
+						uuid = "28d3b865-ce74-c178-8e9e-10fd280a34e0",
+						version = 5,
 					},
 				},
 			},
 			displayPath = "Combat",
+			eventType = 3,
 			name = "Lj: PvP | Target | Interrupt Heal",
+			timeout = 4.5,
 			uuid = "7f97e235-ee9c-a9f7-a2eb-c7a50050e8b3",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 28,
 	},
@@ -4086,7 +4206,7 @@ local tbl =
 						ignoreWeaveRules = true,
 						targetType = "Detection Target",
 						uuid = "8a0fcdea-ec32-9dd7-8a85-47cf875947b2",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -4131,7 +4251,7 @@ local tbl =
 						ignoreWeaveRules = true,
 						targetType = "Detection Target",
 						uuid = "fe042b98-0383-b083-8968-d5ae7a45a9c0",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4146,7 +4266,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "3b508280-ffe4-3401-ba07-def2652791fd",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -4159,7 +4279,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "59f5f160-a5d0-e58e-88dd-9d9c65b9d6a9",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -4172,7 +4292,7 @@ local tbl =
 						category = "Self",
 						name = "Self: No Guard",
 						uuid = "479017e8-87a5-9f29-b37a-e46310a7581a",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 3,
 				},
@@ -4185,7 +4305,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Self Buff: Smite",
 						uuid = "c8b1048e-5219-cff1-a1cc-daa2e0263d97",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 4,
 				},
@@ -4198,7 +4318,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Self Buff: Eagle Eye Shot",
 						uuid = "7c336ab4-992d-4885-8eb2-7d4b1057e808",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 5,
 				},
@@ -4213,7 +4333,7 @@ local tbl =
 						conditionType = 4,
 						name = "CD: Smite",
 						uuid = "9907254c-b7d5-93f4-ae57-c5c42ab7a82d",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 6,
 				},
@@ -4228,7 +4348,7 @@ local tbl =
 						conditionType = 4,
 						name = "CD: Eagle Eye Shot",
 						uuid = "0b96fa2c-c8d6-35cf-859c-89cbca8a9018",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 7,
 				},
@@ -4241,7 +4361,7 @@ local tbl =
 						name = "Enemy: LoS",
 						partyTargetSubType = 1,
 						uuid = "ba247631-4688-85a4-a0c4-54e6765161ae",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 8,
 				},
@@ -4256,7 +4376,7 @@ local tbl =
 						name = "Enemy: Range <= 10y",
 						partyTargetType = "Detection Target",
 						uuid = "9922f191-cf99-0e8a-a13b-1a17f7780ccb",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 9,
 				},
@@ -4268,7 +4388,7 @@ local tbl =
 						hpValue = 1,
 						name = "Target: HP => 1%",
 						uuid = "748ffe88-3c9e-b1ed-ac2a-d19198ff9e55",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 10,
 				},
@@ -4283,7 +4403,7 @@ local tbl =
 						name = "Enemy: Range <= 40y",
 						partyTargetType = "Detection Target",
 						uuid = "4786fa42-0845-a7f8-bbf6-5701819a82fc",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 11,
 				},
@@ -4296,7 +4416,7 @@ local tbl =
 						name = "Enemy: Guard",
 						partyTargetType = "Detection Target",
 						uuid = "d7600536-13b8-1f61-8736-81e35a2cb3c5",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 12,
 				},
@@ -4311,7 +4431,7 @@ local tbl =
 						name = "Enemy: HP <= 33%",
 						partyTargetType = "Detection Target",
 						uuid = "ad4339be-4543-925c-b5de-68d92f136c17",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 13,
 				},
@@ -4330,7 +4450,7 @@ local tbl =
 						name = "Enemy: Invul Buffs Missing",
 						partyTargetType = "Detection Target",
 						uuid = "280e4fc5-4b9f-8f74-bf67-e1ece54ff2c7",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 14,
 				},
@@ -4343,7 +4463,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Self Buff: Bravery",
 						uuid = "50e00861-4c0c-a2f8-963e-0bb4096e83b8",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4357,7 +4477,7 @@ local tbl =
 						conditionType = 4,
 						name = "CD: Bravery",
 						uuid = "6dfbb1f4-d480-d3f4-9064-f24c6ee45778",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4367,7 +4487,7 @@ local tbl =
 						category = "Self",
 						conditionType = 7,
 						uuid = "6485c559-23a0-554f-9f62-8c810dc20464",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4379,7 +4499,7 @@ local tbl =
 						name = "Enemy: Mech",
 						partyTargetType = "Detection Target",
 						uuid = "94ffa0bd-ae78-d46a-8c6d-92607a398312",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4393,7 +4513,7 @@ local tbl =
 						name = "Enemy: HP <= 25%",
 						partyTargetType = "Detection Target",
 						uuid = "ffdc217e-f150-bb60-908a-5f1c55e07f2c",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4418,7 +4538,7 @@ local tbl =
 						name = "OR: <= 25% or No Mech",
 						partyTargetNumber = 0,
 						uuid = "85f124ab-5ab6-27af-a05f-a67e193bdda3",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4430,12 +4550,12 @@ local tbl =
 						{
 							
 							{
-								"ba247631-4688-85a4-a0c4-54e6765161ae",
+								"9922f191-cf99-0e8a-a13b-1a17f7780ccb",
 								true,
 							},
 							
 							{
-								"9922f191-cf99-0e8a-a13b-1a17f7780ccb",
+								"ad4339be-4543-925c-b5de-68d92f136c17",
 								true,
 							},
 							
@@ -4445,7 +4565,7 @@ local tbl =
 							},
 							
 							{
-								"ad4339be-4543-925c-b5de-68d92f136c17",
+								"ba247631-4688-85a4-a0c4-54e6765161ae",
 								true,
 							},
 							
@@ -4459,7 +4579,7 @@ local tbl =
 						name = "F - Enemy <= 10y Range + <= 33% HP",
 						partyTargetContentID = 0,
 						uuid = "91a67de6-9ef6-5f50-ab5e-78f5f06f4d9d",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 21,
 				},
@@ -4472,11 +4592,6 @@ local tbl =
 						{
 							
 							{
-								"ba247631-4688-85a4-a0c4-54e6765161ae",
-								true,
-							},
-							
-							{
 								"4786fa42-0845-a7f8-bbf6-5701819a82fc",
 								true,
 							},
@@ -4485,13 +4600,18 @@ local tbl =
 								"280e4fc5-4b9f-8f74-bf67-e1ece54ff2c7",
 								true,
 							},
+							
+							{
+								"ba247631-4688-85a4-a0c4-54e6765161ae",
+								true,
+							},
 						},
 						filterTargetSubtype = "Lowest HP",
 						filterTargetType = "ContentID",
 						name = "F - Enemy <= 40y Range",
 						partyTargetContentID = 0,
 						uuid = "1775b902-b84a-ade3-a351-4097e017264b",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 22,
 				},
@@ -4500,7 +4620,7 @@ local tbl =
 			name = "Lj: PvP | Role Buffs",
 			timeout = 1,
 			uuid = "15c3c3d6-66cc-96ef-95fe-a850d6bcdfc7",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 29,
 	},
@@ -4553,7 +4673,7 @@ local tbl =
 						gVar = "ACR_RikuWAR3_CD",
 						ignoreWeaveRules = true,
 						uuid = "675d5656-bd7e-07b7-a711-603b979f0d20",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4568,7 +4688,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "c296bfa6-2037-b4b1-9be1-e74f49f208e2",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -4581,7 +4701,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "f4550245-cd73-c161-a7ad-364d880405d9",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -4595,7 +4715,7 @@ local tbl =
 						eventSpellID = 29066,
 						name = "Event: Guardian",
 						uuid = "b31ab2c6-e21b-9f59-988e-f72d68bac396",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4608,7 +4728,7 @@ local tbl =
 						name = "Self: Event Target",
 						partyTargetType = "Event Target",
 						uuid = "eddd8629-49f8-72df-9eab-f5dac63ec430",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4620,7 +4740,7 @@ local tbl =
 						name = "Event Entity: Has Hallowed Ground",
 						partyTargetType = "Event Entity",
 						uuid = "7ca2e99a-bac9-f1f2-9313-8026071fcab7",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4633,7 +4753,7 @@ local tbl =
 						hpValue = 40,
 						name = "Self: HP <= 40%",
 						uuid = "2646331b-f8b0-81ff-9fe8-b8c7c9bd926b",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4641,7 +4761,7 @@ local tbl =
 			eventType = 2,
 			name = "LJ: PvP | Heal under Cover",
 			uuid = "8ed86155-9c72-b584-a6b0-3c30fddadff5",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4687,7 +4807,7 @@ local tbl =
 						gVar = "ACR_RikuNIN3_CD",
 						name = "Delay",
 						uuid = "6462cbc5-8040-c799-a34e-64f1e8d308d7",
-						version = 2.1,
+						version = 2.2,
 					},
 					inheritedIndex = 1,
 				},
@@ -4718,7 +4838,7 @@ local tbl =
 						gVar = "ACR_RikuAST3_CD",
 						name = "HelloWorld()",
 						uuid = "75dcc7e3-68b4-8351-9017-1babab4b29ef",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4733,7 +4853,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "66abe741-958b-9b2e-ae56-509c85e307bd",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -4746,7 +4866,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "System Channel",
 						uuid = "a23c452f-8c73-68d6-875c-f27c1b8a24e0",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -4758,7 +4878,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						eventChatLine = "Now readying the Pit!",
 						uuid = "4a434995-7301-49b4-b1ba-1cfd5c401e42",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4767,7 +4887,7 @@ local tbl =
 			name = "Lj: PvP | OnNewChatLine",
 			throttleTime = 4000,
 			uuid = "5cc6f157-e779-1ea1-a6e5-8f03e85ae32e",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 32,
 	},
@@ -4813,7 +4933,7 @@ local tbl =
 						gVar = "ACR_TensorMagnum3_CD",
 						name = "Alert: Wildfire",
 						uuid = "e316f309-ae7a-410e-95be-df1ac8615893",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4828,7 +4948,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "be7e0630-0b7d-a41d-a5c5-fa7da60a8563",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -4843,7 +4963,7 @@ local tbl =
 						eventSpellID = 29409,
 						name = "Event: Wildfire (1323)",
 						uuid = "edd8e31e-d93b-f540-bad7-813652045e60",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4856,7 +4976,7 @@ local tbl =
 						name = "Self: Event Entity",
 						partyTargetType = "Event Entity",
 						uuid = "43ce0f95-04e3-80b4-853f-6da8272b5816",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4871,7 +4991,7 @@ local tbl =
 						eventBuffKindUpdate = false,
 						name = "Kind: Gain",
 						uuid = "d176370b-d640-ca8c-b03b-37952acf67a7",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4879,7 +4999,7 @@ local tbl =
 			eventType = 8,
 			name = "Lj: PvP | Alert | Bad Buff on Self",
 			uuid = "fe8ed107-b88b-c1f2-92af-77543837550e",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 33,
 	},
@@ -4894,9 +5014,24 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local targetID = eventArgs.detectionTargetID\nlocal ent = TensorCore.mGetEntity(targetID)\n\nif not ent then\n    self.used = true\n    self.eventConditionMismatch = true\n    return\nend\n\nlocal currentTime = Now()\n\nlocal buffsToTrack = {\n    { name = \"Chiten\", ids = { 1240 }, color = 0xFF0000FF },\n    { name = \"Scales\", ids = { 4096 }, color = 0xFF0000FF },\n    { name = \"Invul\",  ids = { 1302, 3039, 394 }, color = 0xFF0000FF },\n    { name = \"Covered\", ids = { 1301 }, color = 0xFF0000FF },\n    { name = \"RoE\", ids = { 3171 }, color = 0xFF0000FF },\n    { name = \"Wildfire\", ids = { 1323 }, color = 0xFF00FF00 }\n}\n\nlocal activeBuff = nil\nlocal activeText = \"\"\nlocal activeColor = 0xFF0000FF\n\ndata.ljNextDrawTime = data.ljNextDrawTime or {}\ndata.ljNextDrawTime[targetID] = data.ljNextDrawTime[targetID] or {}\n\nfor _, buffData in ipairs(buffsToTrack) do\n    for _, buffID in ipairs(buffData.ids) do\n        local buff = TensorCore.getBuff(targetID, buffID)\n        if buff then\n            activeBuff = buff\n            activeText = buffData.name\n            activeColor = buffData.color\n            break\n        end\n    end\n    if activeBuff then break end\nend\n\nif activeBuff then\n    local duration = activeBuff.duration or 0\n    if duration <= 0 then\n        duration = 10\n    end\n\n    local timerMs = math.floor(duration * 1000)\n    local nextAllowedDraw = data.ljNextDrawTime[targetID][activeText] or 0\n\n    if currentTime >= nextAllowedDraw then\n        AnyoneCore.addTimedWorldTextOnEnt(timerMs, activeText, targetID, activeColor, true, 1.5, 2)\n        data.ljNextDrawTime[targetID][activeText] = currentTime + timerMs\n    end\nend\n\nself.used = true\nself.eventConditionMismatch = true",
+						actionLua = "local labels = {\n    [1323] = \"Wildfire\",\n    [1240] = \"Chiten\",\n    [4096] = \"Scales\",\n    [1302] = \"Invul\",\n    [3039] = \"Invul\",\n    [394]  = \"Invul\",\n    [1301] = \"Covered\",\n    [3171] = \"RoE\",\n}\nlocal buffID = eventArgs.buffID\nlocal entityID = eventArgs.entityID\n\nlocal draws = data.ljBadBuffsEnemy or {}\ndata.ljBadBuffsEnemy = draws\nlocal entDraws = draws[entityID] or {}\ndraws[entityID] = entDraws\n\nlocal draw = entDraws[buffID]\nif not draw then\n    draw = {\n        text = labels[buffID] or eventArgs.buffName,\n        color = (buffID == 1323) and 0xFF00FF00 or 0xFF0000FF,\n        owners = {},\n    }\n    entDraws[buffID] = draw\nend\n\nlocal duration = eventArgs.remaining\nif duration <= 0 then duration = eventArgs.buffDuration end\nif duration <= 0 then duration = 10 end\n\n-- One text per status, lasting as long as the last owner's\nlocal now = Now()\ndraw.owners[eventArgs.ownerID or 0] = now + duration * 1000\nlocal endsAt = 0\nfor _, ownerEnd in pairs(draw.owners) do\n    endsAt = math.max(endsAt, ownerEnd)\nend\n\nif draw.uuid then AnyoneCore.removeTimedWorldText(draw.uuid) end\ndraw.uuid = AnyoneCore.addTimedWorldTextOnEnt(math.floor(endsAt - now), draw.text, entityID, draw.color, true, 1.5, 2)\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"22dc8c34-d8a6-3d97-a88f-3e76a39cd998",
+								true,
+							},
+							
+							{
+								"93f39da2-985f-4918-903e-eab143c2fa09",
+								true,
+							},
+							
+							{
+								"58fb059e-4175-1dbf-ab3d-0e5e63c060eb",
+								true,
+							},
 							
 							{
 								"21f92df0-2f0c-c6c3-b0c5-f690574a3461",
@@ -4904,15 +5039,52 @@ local tbl =
 							},
 							
 							{
-								"098bebc0-4fe7-b482-af45-c948beb06d75",
+								"e21e4b02-cbe2-4c3f-82c7-b40bd08a6c09",
+								true,
+							},
+							
+							{
+								"3d479ffa-907e-0c4a-9ef1-6ba70c13fab7",
 								true,
 							},
 						},
-						endIfUsed = true,
-						gVar = "ACR_TensorMagnum3_CD",
-						name = "Lua",
-						uuid = "c16ed0fb-e9ca-2db6-8b2c-d2d9a439c6de",
-						version = 2.1,
+						name = "Draw Bad Buff",
+						uuid = "2d6d6ed3-2fd0-53b2-9cc0-a6bb7e2e21d2",
+						version = 2.2,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local entityID = eventArgs.entityID\nlocal entDraws = data.ljBadBuffsEnemy[entityID]\nlocal draw = entDraws[eventArgs.buffID]\ndraw.owners[eventArgs.ownerID or 0] = nil\n\nlocal now = Now()\nlocal endsAt = 0\nfor _, ownerEnd in pairs(draw.owners) do\n    endsAt = math.max(endsAt, ownerEnd)\nend\n\nAnyoneCore.removeTimedWorldText(draw.uuid)\nif endsAt > now then\n    draw.uuid = AnyoneCore.addTimedWorldTextOnEnt(math.floor(endsAt - now), draw.text, entityID, draw.color, true, 1.5, 2)\nelse\n    entDraws[eventArgs.buffID] = nil\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"22dc8c34-d8a6-3d97-a88f-3e76a39cd998",
+								true,
+							},
+							
+							{
+								"93f39da2-985f-4918-903e-eab143c2fa09",
+								false,
+							},
+							
+							{
+								"239d62ca-1d75-56c2-b9f1-a503f0858eb6",
+								true,
+							},
+							
+							{
+								"e21e4b02-cbe2-4c3f-82c7-b40bd08a6c09",
+								true,
+							},
+						},
+						name = "Clear Bad Buff",
+						uuid = "e654acef-b094-464e-824f-e9087c6e68d4",
+						version = 2.2,
 					},
 				},
 			},
@@ -4922,12 +5094,24 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
-						conditionLua = "return TensorCore.isPVPMap()",
+						category = "Event",
 						dequeueIfLuaFalse = true,
-						name = "PVP Map",
-						uuid = "21f92df0-2f0c-c6c3-b0c5-f690574a3461",
-						version = 3,
+						eventArgOptionType = 8,
+						eventArgType = 2,
+						eventBuffIDList = 
+						{
+							1323,
+							1240,
+							4096,
+							1302,
+							3039,
+							394,
+							1301,
+							3171,
+						},
+						name = "Buff: Tracked",
+						uuid = "22dc8c34-d8a6-3d97-a88f-3e76a39cd998",
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -4935,26 +5119,13 @@ local tbl =
 				{
 					data = 
 					{
-						buffCheckType = 5,
-						buffID = 1240,
-						buffIDList = 
-						{
-							1240,
-							3039,
-							1302,
-							394,
-							4096,
-							1301,
-							3171,
-							1323,
-						},
-						category = "Party",
+						category = "Event",
 						dequeueIfLuaFalse = true,
-						matchAnyBuff = true,
-						name = "Buff Checks",
-						partyTargetType = "Detection Target",
-						uuid = "f11d1d88-6957-f1a5-bde9-649984b4286a",
-						version = 3,
+						eventArgType = 4,
+						eventBuffKindLose = false,
+						name = "Kind: Active",
+						uuid = "93f39da2-985f-4918-903e-eab143c2fa09",
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -4962,12 +5133,13 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
-						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.detectionTargetID)\nlocal player = TensorCore.mGetPlayer()\nreturn ent ~= nil and ent.pvpteam ~= nil and ent.pvpteam ~= player.pvpteam",
+						category = "Event",
 						dequeueIfLuaFalse = true,
-						name = "Is Enemy Team",
-						uuid = "d1c09e04-7500-6f95-ad80-69902f8aecd6",
-						version = 3,
+						eventArgOptionType = 2,
+						eventEntityContentID = 0,
+						name = "Entity: Player",
+						uuid = "58fb059e-4175-1dbf-ab3d-0e5e63c060eb",
+						version = 5,
 					},
 					inheritedIndex = 3,
 				},
@@ -4975,33 +5147,57 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Filter",
-						conditions = 
-						{
-							
-							{
-								"f11d1d88-6957-f1a5-bde9-649984b4286a",
-								true,
-							},
-							
-							{
-								"d1c09e04-7500-6f95-ad80-69902f8aecd6",
-								true,
-							},
-						},
+						category = "Lua",
+						conditionLua = "return TensorCore.isPVPMap()",
 						dequeueIfLuaFalse = true,
-						filterTargetType = "ContentID",
-						partyTargetContentID = 0,
-						uuid = "098bebc0-4fe7-b482-af45-c948beb06d75",
-						version = 3,
+						name = "PVP Map",
+						uuid = "21f92df0-2f0c-c6c3-b0c5-f690574a3461",
+						version = 5,
 					},
 					inheritedIndex = 4,
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return AnyoneCore ~= nil",
+						dequeueIfLuaFalse = true,
+						name = "AnyoneCore Loaded",
+						uuid = "e21e4b02-cbe2-4c3f-82c7-b40bd08a6c09",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.entityID)\nreturn ent ~= nil and ent.pvpteam ~= nil and ent.pvpteam ~= TensorCore.mGetPlayer().pvpteam",
+						dequeueIfLuaFalse = true,
+						name = "Enemy Team",
+						uuid = "3d479ffa-907e-0c4a-9ef1-6ba70c13fab7",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local entDraws = data.ljBadBuffsEnemy and data.ljBadBuffsEnemy[eventArgs.entityID]\nreturn entDraws ~= nil and entDraws[eventArgs.buffID] ~= nil",
+						dequeueIfLuaFalse = true,
+						name = "Has Draw",
+						uuid = "239d62ca-1d75-56c2-b9f1-a503f0858eb6",
+						version = 5,
+					},
+				},
 			},
 			displayPath = "Alerts",
+			eventType = 8,
 			name = "Lj: PvP | WorldText | Bad Buffs (Enemy)",
 			uuid = "57d43549-0906-9a6e-9c34-555e2e79e0b2",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 34,
 	},
@@ -5016,17 +5212,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local labels = data.ljFriendlyBadBuffLabels\nif not labels then\n    labels = {\n        [1323] = \"Wildfire\",\n        [1240] = \"Chiten\",\n        [4096] = \"Scales\",\n        [1302] = \"Invul\",\n        [3039] = \"Invul\",\n        [394]  = \"Invul\",\n        [1301] = \"Covered\",\n        [3171] = \"RoE\",\n    }\n    data.ljFriendlyBadBuffLabels = labels\nend\n\nlocal buffID = eventArgs.buffID\nlocal text = labels[buffID]\nif not text then\n    self.used = true\n    return\nend\n\nlocal entityID = eventArgs.entityID\nlocal draws = data.ljFriendlyBadBuffDraws\nif not draws then\n    draws = {}\n    data.ljFriendlyBadBuffDraws = draws\nend\nlocal entDraws = draws[entityID]\nif not entDraws then\n    entDraws = {}\n    draws[entityID] = entDraws\nend\n\nlocal prev = entDraws[buffID]\nif prev then\n    AnyoneCore.removeTimedWorldText(prev)\n    entDraws[buffID] = nil\nend\n\nlocal duration = eventArgs.remaining\nif not duration or duration <= 0 then\n    duration = eventArgs.buffDuration\nend\nif not duration or duration <= 0 then\n    duration = 10\nend\n\nlocal color = (buffID == 1323) and 0xFF0000FF or 0xFF00FF00\nlocal timerMs = math.floor(duration * 1000)\nentDraws[buffID] = AnyoneCore.addTimedWorldTextOnEnt(timerMs, text, entityID, color, true, 1.5, 2)\nself.used = true",
+						actionLua = "local labels = {\n    [1323] = \"Wildfire\",\n    [1240] = \"Chiten\",\n    [4096] = \"Scales\",\n    [1302] = \"Invul\",\n    [3039] = \"Invul\",\n    [394]  = \"Invul\",\n    [1301] = \"Covered\",\n    [3171] = \"RoE\",\n}\nlocal buffID = eventArgs.buffID\nlocal entityID = eventArgs.entityID\n\nlocal draws = data.ljBadBuffsFriendly or {}\ndata.ljBadBuffsFriendly = draws\nlocal entDraws = draws[entityID] or {}\ndraws[entityID] = entDraws\n\nlocal draw = entDraws[buffID]\nif not draw then\n    draw = {\n        text = labels[buffID] or eventArgs.buffName,\n        color = (buffID == 1323) and 0xFF0000FF or 0xFF00FF00,\n        owners = {},\n    }\n    entDraws[buffID] = draw\nend\n\nlocal duration = eventArgs.remaining\nif duration <= 0 then duration = eventArgs.buffDuration end\nif duration <= 0 then duration = 10 end\n\n-- One text per status, lasting as long as the last owner's\nlocal now = Now()\ndraw.owners[eventArgs.ownerID or 0] = now + duration * 1000\nlocal endsAt = 0\nfor _, ownerEnd in pairs(draw.owners) do\n    endsAt = math.max(endsAt, ownerEnd)\nend\n\nif draw.uuid then AnyoneCore.removeTimedWorldText(draw.uuid) end\ndraw.uuid = AnyoneCore.addTimedWorldTextOnEnt(math.floor(endsAt - now), draw.text, entityID, draw.color, true, 1.5, 2)\nself.used = true",
 						conditions = 
 						{
 							
 							{
-								"163af704-34e1-ff1c-b2cd-e3642125bbf0",
+								"356f6c61-1bdb-0742-94f2-771b73c97a4b",
 								true,
 							},
 							
 							{
 								"6c1404c0-2243-c5c2-bfe7-caf1d441609e",
+								true,
+							},
+							
+							{
+								"fde1e787-ac29-775a-ac2f-21d9031406dc",
 								true,
 							},
 							
@@ -5047,7 +5248,7 @@ local tbl =
 						},
 						name = "Draw Bad Buff",
 						uuid = "8f866e84-69d0-d948-a422-697e474b861b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -5055,12 +5256,12 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local entityID = eventArgs.entityID\nlocal buffID = eventArgs.buffID\nlocal entDraws = data.ljFriendlyBadBuffDraws[entityID]\nAnyoneCore.removeTimedWorldText(entDraws[buffID])\nentDraws[buffID] = nil\nself.used = true",
+						actionLua = "local entityID = eventArgs.entityID\nlocal entDraws = data.ljBadBuffsFriendly[entityID]\nlocal draw = entDraws[eventArgs.buffID]\ndraw.owners[eventArgs.ownerID or 0] = nil\n\nlocal now = Now()\nlocal endsAt = 0\nfor _, ownerEnd in pairs(draw.owners) do\n    endsAt = math.max(endsAt, ownerEnd)\nend\n\nAnyoneCore.removeTimedWorldText(draw.uuid)\nif endsAt > now then\n    draw.uuid = AnyoneCore.addTimedWorldTextOnEnt(math.floor(endsAt - now), draw.text, entityID, draw.color, true, 1.5, 2)\nelse\n    entDraws[eventArgs.buffID] = nil\nend\nself.used = true",
 						conditions = 
 						{
 							
 							{
-								"163af704-34e1-ff1c-b2cd-e3642125bbf0",
+								"356f6c61-1bdb-0742-94f2-771b73c97a4b",
 								true,
 							},
 							
@@ -5081,7 +5282,7 @@ local tbl =
 						},
 						name = "Clear Bad Buff",
 						uuid = "f1195b25-95f4-1d3b-a5af-e1c4a000fc27",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5093,11 +5294,22 @@ local tbl =
 					{
 						category = "Event",
 						dequeueIfLuaFalse = true,
-						eventArgType = 4,
-						eventBuffKindLose = false,
-						name = "Kind: Active",
-						uuid = "6c1404c0-2243-c5c2-bfe7-caf1d441609e",
-						version = 3,
+						eventArgOptionType = 8,
+						eventArgType = 2,
+						eventBuffIDList = 
+						{
+							1323,
+							1240,
+							4096,
+							1302,
+							3039,
+							394,
+							1301,
+							3171,
+						},
+						name = "Buff: Tracked",
+						uuid = "356f6c61-1bdb-0742-94f2-771b73c97a4b",
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -5107,11 +5319,11 @@ local tbl =
 					{
 						category = "Event",
 						dequeueIfLuaFalse = true,
-						eventArgType = 2,
-						eventBuffID = 1323,
-						name = "Wildfire (1323)",
-						uuid = "77aacdbe-dbe7-d37b-b6e5-13d323d0538a",
-						version = 3,
+						eventArgType = 4,
+						eventBuffKindLose = false,
+						name = "Kind: Active",
+						uuid = "6c1404c0-2243-c5c2-bfe7-caf1d441609e",
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -5121,150 +5333,13 @@ local tbl =
 					{
 						category = "Event",
 						dequeueIfLuaFalse = true,
-						eventArgType = 2,
-						eventBuffID = 1240,
-						name = "Chiten (1240)",
-						uuid = "6d58c024-ac42-b0cd-86a7-dee22734633b",
-						version = 3,
+						eventArgOptionType = 2,
+						eventEntityContentID = 0,
+						name = "Entity: Player",
+						uuid = "fde1e787-ac29-775a-ac2f-21d9031406dc",
+						version = 5,
 					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						eventArgType = 2,
-						eventBuffID = 4096,
-						name = "Scales (4096)",
-						uuid = "0ed72f21-b4c1-899a-a9ce-23515d9cfa18",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						eventArgType = 2,
-						eventBuffID = 1302,
-						name = "Hallowed (1302)",
-						uuid = "2c5be666-bbd3-1ac3-9d10-9eafb188fca6",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						eventArgType = 2,
-						eventBuffID = 3039,
-						name = "Undead (3039)",
-						uuid = "b36ab482-9026-891a-8e92-22accd407d22",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						eventArgType = 2,
-						eventBuffID = 394,
-						name = "Holmgang (394)",
-						uuid = "7af8b809-08b7-f3a6-b065-99eadb0b62f6",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						eventArgType = 2,
-						eventBuffID = 1301,
-						name = "Covered (1301)",
-						uuid = "4e7a452d-3a17-cdf8-8ddd-461f3186e1b3",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						eventArgType = 2,
-						eventBuffID = 3171,
-						name = "RoE (3171)",
-						uuid = "bc89c127-be38-c56f-bc52-816f802feadc",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Filter",
-						conditionLua = "local id = eventArgs.buffID\nreturn id == 1323",
-						conditions = 
-						{
-							
-							{
-								"77aacdbe-dbe7-d37b-b6e5-13d323d0538a",
-								true,
-							},
-							
-							{
-								"6d58c024-ac42-b0cd-86a7-dee22734633b",
-								true,
-							},
-							
-							{
-								"0ed72f21-b4c1-899a-a9ce-23515d9cfa18",
-								true,
-							},
-							
-							{
-								"2c5be666-bbd3-1ac3-9d10-9eafb188fca6",
-								true,
-							},
-							
-							{
-								"b36ab482-9026-891a-8e92-22accd407d22",
-								true,
-							},
-							
-							{
-								"7af8b809-08b7-f3a6-b065-99eadb0b62f6",
-								true,
-							},
-							
-							{
-								"4e7a452d-3a17-cdf8-8ddd-461f3186e1b3",
-								true,
-							},
-							
-							{
-								"bc89c127-be38-c56f-bc52-816f802feadc",
-								true,
-							},
-						},
-						dequeueIfLuaFalse = true,
-						eventArgType = 2,
-						eventBuffID = 1323,
-						matchAnyBuff = true,
-						name = "Buff: Tracked",
-						partyTargetNumber = 0,
-						uuid = "163af704-34e1-ff1c-b2cd-e3642125bbf0",
-						version = 3,
-					},
-					inheritedIndex = 10,
+					inheritedIndex = 3,
 				},
 				
 				{
@@ -5275,9 +5350,9 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "57e5dfb6-98d2-534d-ad6b-9f2751538df0",
-						version = 3,
+						version = 5,
 					},
-					inheritedIndex = 11,
+					inheritedIndex = 4,
 				},
 				
 				{
@@ -5288,41 +5363,42 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "AnyoneCore Loaded",
 						uuid = "0506fc09-c1e8-6d34-96c5-f61bec38d0a1",
-						version = 3,
+						version = 5,
 					},
-					inheritedIndex = 12,
+					inheritedIndex = 5,
 				},
 				
 				{
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local draws = data.ljFriendlyBadBuffDraws\nlocal entDraws = draws and draws[eventArgs.entityID]\nreturn entDraws ~= nil and entDraws[eventArgs.buffID] ~= nil",
-						dequeueIfLuaFalse = true,
-						name = "Has Bad Buff Draw",
-						uuid = "f24866ca-5fe7-18dc-a129-0cea8e5fe07b",
-						version = 3,
-					},
-					inheritedIndex = 13,
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.entityID)\n\nreturn ent ~= nil and ent.pvpteam == TensorCore.mGetPlayer().pvpteam",
+						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.entityID)\nreturn ent ~= nil and ent.pvpteam == TensorCore.mGetPlayer().pvpteam",
 						dequeueIfLuaFalse = true,
 						name = "My Team",
 						uuid = "bfb66727-a4fa-89c2-b0d8-29c44fb28489",
-						version = 3,
+						version = 5,
 					},
+					inheritedIndex = 6,
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local entDraws = data.ljBadBuffsFriendly and data.ljBadBuffsFriendly[eventArgs.entityID]\nreturn entDraws ~= nil and entDraws[eventArgs.buffID] ~= nil",
+						dequeueIfLuaFalse = true,
+						name = "Has Draw",
+						uuid = "f24866ca-5fe7-18dc-a129-0cea8e5fe07b",
+						version = 5,
+					},
+					inheritedIndex = 7,
 				},
 			},
 			displayPath = "Alerts",
 			eventType = 8,
 			name = "Lj: PvP | WorldText | Bad Buffs (Friendly)",
 			uuid = "3208cecb-4e80-393a-a42b-d56892f9e468",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 35,
 	},
@@ -5352,12 +5428,32 @@ local tbl =
 						{
 							
 							{
+								"2f13a354-df19-4c63-ab93-3c9b15d4c072",
+								true,
+							},
+							
+							{
+								"5eb07ecd-e1bb-91cb-b25b-de78d01cef17",
+								true,
+							},
+							
+							{
 								"c7552161-9e35-232a-b400-862f3742ee84",
 								true,
 							},
 							
 							{
+								"7f9a6738-787b-8eaa-8cb7-5f65abc2f6b7",
+								true,
+							},
+							
+							{
 								"36086e9b-aba9-e081-a4f0-8950208a508b",
+								true,
+							},
+							
+							{
+								"e7bf9e8e-1071-6f30-9ccc-a463dc0dd9be",
 								true,
 							},
 							
@@ -5370,21 +5466,11 @@ local tbl =
 								"34b09021-2754-2f99-9a59-cc9f9e419f24",
 								false,
 							},
-							
-							{
-								"6ce82e4c-dd8f-7a06-94c5-0f3462c1d64d",
-								true,
-							},
-							
-							{
-								"94ca850c-24d8-99d9-8ca7-867914b899b5",
-								true,
-							},
 						},
 						gVar = "ACR_RikuAST3_CD",
 						ignoreWeaveRules = true,
 						uuid = "2ddfbc1d-9fe7-5aad-83cc-0294dc949a2b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -5398,7 +5484,17 @@ local tbl =
 						{
 							
 							{
-								"c7552161-9e35-232a-b400-862f3742ee84",
+								"2f13a354-df19-4c63-ab93-3c9b15d4c072",
+								true,
+							},
+							
+							{
+								"5eb07ecd-e1bb-91cb-b25b-de78d01cef17",
+								true,
+							},
+							
+							{
+								"61b2b17a-12fe-38f5-a0ba-0af8a0fe9d76",
 								true,
 							},
 							
@@ -5408,23 +5504,23 @@ local tbl =
 							},
 							
 							{
+								"c7552161-9e35-232a-b400-862f3742ee84",
+								true,
+							},
+							
+							{
+								"7f9a6738-787b-8eaa-8cb7-5f65abc2f6b7",
+								true,
+							},
+							
+							{
 								"36086e9b-aba9-e081-a4f0-8950208a508b",
-								true,
-							},
-							
-							{
-								"6ce82e4c-dd8f-7a06-94c5-0f3462c1d64d",
-								true,
-							},
-							
-							{
-								"5358afe9-4710-8f52-9ce0-22e2030795f4",
 								true,
 							},
 						},
 						name = "Visual Alert",
 						uuid = "1dd8f10b-48b8-b372-9d93-4254e031843d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -5439,7 +5535,17 @@ local tbl =
 						{
 							
 							{
-								"c7552161-9e35-232a-b400-862f3742ee84",
+								"2f13a354-df19-4c63-ab93-3c9b15d4c072",
+								true,
+							},
+							
+							{
+								"5eb07ecd-e1bb-91cb-b25b-de78d01cef17",
+								true,
+							},
+							
+							{
+								"61b2b17a-12fe-38f5-a0ba-0af8a0fe9d76",
 								true,
 							},
 							
@@ -5449,23 +5555,23 @@ local tbl =
 							},
 							
 							{
+								"c7552161-9e35-232a-b400-862f3742ee84",
+								true,
+							},
+							
+							{
+								"7f9a6738-787b-8eaa-8cb7-5f65abc2f6b7",
+								true,
+							},
+							
+							{
 								"36086e9b-aba9-e081-a4f0-8950208a508b",
-								true,
-							},
-							
-							{
-								"6ce82e4c-dd8f-7a06-94c5-0f3462c1d64d",
-								true,
-							},
-							
-							{
-								"92fc8103-813a-f56c-afa6-696bd8cb44c2",
 								true,
 							},
 						},
 						name = "TTS Alert",
 						uuid = "36dc1186-88a8-f842-8f1c-3856dabc21a8",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5475,12 +5581,57 @@ local tbl =
 				{
 					data = 
 					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventBuffID = 3192,
+						name = "Buff: Unsealed Seiton Tenchu",
+						uuid = "2f13a354-df19-4c63-ab93-3c9b15d4c072",
+						version = 5,
+					},
+					inheritedIndex = 1,
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 4,
+						eventBuffKindLose = false,
+						eventBuffKindStart = false,
+						eventBuffKindUpdate = false,
+						name = "Kind: Gain",
+						uuid = "5eb07ecd-e1bb-91cb-b25b-de78d01cef17",
+						version = 5,
+					},
+					inheritedIndex = 2,
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 2,
+						eventArgType = 2,
+						eventBuffDuration = 7.5,
+						name = "First Seiton: >= 7.5s",
+						uuid = "61b2b17a-12fe-38f5-a0ba-0af8a0fe9d76",
+						version = 5,
+					},
+					inheritedIndex = 3,
+				},
+				
+				{
+					data = 
+					{
 						category = "Lua",
 						conditionLua = "return TensorCore.isPVPMap()",
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "c7552161-9e35-232a-b400-862f3742ee84",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5509,7 +5660,7 @@ local tbl =
 						},
 						name = "CC Maps",
 						uuid = "feb1372a-a951-6fc0-a10d-305d6daac474",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5521,7 +5672,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "36086e9b-aba9-e081-a4f0-8950208a508b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5529,11 +5680,12 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.detectionTargetID)\nlocal player = TensorCore.mGetPlayer()\n\nreturn ent ~= nil and ent.pvpteam ~= player.pvpteam\n",
-						name = "Enemy",
+						conditionLua = "local ent = TensorCore.mGetEntity(eventArgs.entityID)\nreturn ent ~= nil and ent.pvpteam ~= nil and ent.pvpteam ~= TensorCore.mGetPlayer().pvpteam",
+						dequeueIfLuaFalse = true,
+						name = "Enemy Team",
 						partyTargetSubType = 1,
 						uuid = "7f9a6738-787b-8eaa-8cb7-5f65abc2f6b7",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5546,7 +5698,7 @@ local tbl =
 						hpValue = 70,
 						name = "Self: HP <= 70%",
 						uuid = "a02d77ae-a2c0-f036-9f8e-7eb4d400845a",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5555,10 +5707,10 @@ local tbl =
 					{
 						buffID = 3192,
 						category = "Party",
-						name = "Buff: Unsealed Seiton Tenchu",
-						partyTargetType = "Detection Target",
+						name = "Enemy: Has Seiton",
+						partyTargetType = "Event Entity",
 						uuid = "94ca850c-24d8-99d9-8ca7-867914b899b5",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5570,7 +5722,18 @@ local tbl =
 						conditionType = 10,
 						name = "Self: Standard-issue Elixir",
 						uuid = "34b09021-2754-2f99-9a59-cc9f9e419f24",
-						version = 3,
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return TimeSince(eventArgs.startTime) < 250",
+						name = "Just Gained",
+						uuid = "5d24731c-91cc-d314-b25c-a99452b2bb33",
+						version = 5,
 					},
 				},
 				
@@ -5582,43 +5745,30 @@ local tbl =
 						{
 							
 							{
-								"7f9a6738-787b-8eaa-8cb7-5f65abc2f6b7",
+								"94ca850c-24d8-99d9-8ca7-867914b899b5",
+								true,
+							},
+							
+							{
+								"5d24731c-91cc-d314-b25c-a99452b2bb33",
 								true,
 							},
 						},
-						filterTargetType = "ContentID",
-						partyTargetContentID = 0,
-						uuid = "6ce82e4c-dd8f-7a06-94c5-0f3462c1d64d",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local targetID = eventArgs.detectionTargetID\nif targetID == nil then return false end\nlocal active = TensorCore.hasBuff(targetID, 3192)\nlocal state = data.lj_pvp_enemy_nin_lb_visual\nif state == nil then state = { active = false }; data.lj_pvp_enemy_nin_lb_visual = state end\nlocal wasActive = state.active\nstate.active = active\nreturn active and not wasActive",
-						name = "NIN LB First Seen - Visual",
-						uuid = "5358afe9-4710-8f52-9ce0-22e2030795f4",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local targetID = eventArgs.detectionTargetID\nif targetID == nil then return false end\nlocal active = TensorCore.hasBuff(targetID, 3192)\nlocal state = data.lj_pvp_enemy_nin_lb_tts\nif state == nil then state = { active = false }; data.lj_pvp_enemy_nin_lb_tts = state end\nlocal wasActive = state.active\nstate.active = active\nreturn active and not wasActive",
-						name = "NIN LB First Seen - TTS",
-						uuid = "92fc8103-813a-f56c-afa6-696bd8cb44c2",
-						version = 3,
+						dequeueIfLuaFalse = true,
+						matchAnyBuff = true,
+						name = "OR: Seiton Active",
+						partyTargetNumber = 0,
+						uuid = "e7bf9e8e-1071-6f30-9ccc-a463dc0dd9be",
+						version = 5,
 					},
 				},
 			},
 			displayPath = "Limit Breaks",
+			eventType = 8,
 			name = "Lj: PvP | LB | Enemy NIN Active",
+			timeout = 8,
 			uuid = "6dc094d3-1cd9-3a87-baa4-c525c4b2ada0",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 38,
 	},
@@ -5638,22 +5788,22 @@ local tbl =
 						{
 							
 							{
-								"f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
-								true,
-							},
-							
-							{
-								"0d4f6789-878e-72a1-b090-69cf2f3242c3",
-								true,
-							},
-							
-							{
 								"d0977c20-4cc5-d2a6-97a7-adf970bc71df",
 								true,
 							},
 							
 							{
 								"21801a39-f772-9e60-a675-2c120844cfd0",
+								true,
+							},
+							
+							{
+								"f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
+								true,
+							},
+							
+							{
+								"0d4f6789-878e-72a1-b090-69cf2f3242c3",
 								true,
 							},
 							
@@ -5671,7 +5821,7 @@ local tbl =
 						gVar = "ACR_TensorMagnum3_CD",
 						ignoreWeaveRules = true,
 						uuid = "bd2b54f2-ac66-8e98-91f8-d139ba88d705",
-						version = 2.1,
+						version = 2.2,
 					},
 					inheritedIndex = 1,
 				},
@@ -5685,22 +5835,22 @@ local tbl =
 						{
 							
 							{
-								"f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
-								true,
-							},
-							
-							{
-								"0d4f6789-878e-72a1-b090-69cf2f3242c3",
-								true,
-							},
-							
-							{
 								"85b82f7a-ea69-5eb6-87c2-268a26855245",
 								true,
 							},
 							
 							{
 								"21801a39-f772-9e60-a675-2c120844cfd0",
+								true,
+							},
+							
+							{
+								"f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
+								true,
+							},
+							
+							{
+								"0d4f6789-878e-72a1-b090-69cf2f3242c3",
 								true,
 							},
 							
@@ -5712,7 +5862,7 @@ local tbl =
 						gVar = "ACR_RikuAST3_CD",
 						ignoreWeaveRules = true,
 						uuid = "89520a7b-0b8b-83ed-b772-d8fafdb08609",
-						version = 2.1,
+						version = 2.2,
 					},
 					inheritedIndex = 2,
 				},
@@ -5726,22 +5876,27 @@ local tbl =
 						{
 							
 							{
-								"f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
-								true,
-							},
-							
-							{
-								"0d4f6789-878e-72a1-b090-69cf2f3242c3",
-								true,
-							},
-							
-							{
 								"d0977c20-4cc5-d2a6-97a7-adf970bc71df",
 								true,
 							},
 							
 							{
 								"21801a39-f772-9e60-a675-2c120844cfd0",
+								true,
+							},
+							
+							{
+								"e89c0e35-0932-9996-86e2-a0a6d93c0d71",
+								true,
+							},
+							
+							{
+								"f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
+								true,
+							},
+							
+							{
+								"0d4f6789-878e-72a1-b090-69cf2f3242c3",
 								true,
 							},
 							
@@ -5754,16 +5909,11 @@ local tbl =
 								"517c2217-e097-57da-9776-86ce1d706430",
 								true,
 							},
-							
-							{
-								"e89c0e35-0932-9996-86e2-a0a6d93c0d71",
-								true,
-							},
 						},
 						gVar = "ACR_TensorMagnum3_CD",
 						ignoreWeaveRules = true,
 						uuid = "8fd5e789-4a5f-ad80-9be5-bba03463e2e2",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -5776,22 +5926,27 @@ local tbl =
 						{
 							
 							{
-								"f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
-								true,
-							},
-							
-							{
-								"0d4f6789-878e-72a1-b090-69cf2f3242c3",
-								true,
-							},
-							
-							{
 								"d0977c20-4cc5-d2a6-97a7-adf970bc71df",
 								true,
 							},
 							
 							{
 								"21801a39-f772-9e60-a675-2c120844cfd0",
+								true,
+							},
+							
+							{
+								"bc8c8ba6-60b2-3e21-a559-ecf9a527630a",
+								true,
+							},
+							
+							{
+								"f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
+								true,
+							},
+							
+							{
+								"0d4f6789-878e-72a1-b090-69cf2f3242c3",
 								true,
 							},
 							
@@ -5804,16 +5959,11 @@ local tbl =
 								"517c2217-e097-57da-9776-86ce1d706430",
 								true,
 							},
-							
-							{
-								"bc8c8ba6-60b2-3e21-a559-ecf9a527630a",
-								true,
-							},
 						},
 						gVar = "ACR_TensorRuin3_CD",
 						ignoreWeaveRules = true,
 						uuid = "ad3b2e4a-ac5f-8cdd-b4d9-d6422df376f0",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -5826,22 +5976,27 @@ local tbl =
 						{
 							
 							{
-								"f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
-								true,
-							},
-							
-							{
-								"0d4f6789-878e-72a1-b090-69cf2f3242c3",
-								true,
-							},
-							
-							{
 								"d0977c20-4cc5-d2a6-97a7-adf970bc71df",
 								true,
 							},
 							
 							{
 								"21801a39-f772-9e60-a675-2c120844cfd0",
+								true,
+							},
+							
+							{
+								"29b2107a-af6f-59d3-b836-fbe2a57e6838",
+								true,
+							},
+							
+							{
+								"f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
+								true,
+							},
+							
+							{
+								"0d4f6789-878e-72a1-b090-69cf2f3242c3",
 								true,
 							},
 							
@@ -5854,16 +6009,11 @@ local tbl =
 								"517c2217-e097-57da-9776-86ce1d706430",
 								true,
 							},
-							
-							{
-								"29b2107a-af6f-59d3-b836-fbe2a57e6838",
-								true,
-							},
 						},
 						gVar = "ACR_TensorRuin3_CD",
 						ignoreWeaveRules = true,
 						uuid = "d03dd3d5-59ee-62f4-becd-d588d09c97bc",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5878,7 +6028,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "f20be9b5-6eaa-6c13-beaf-880fa5d9da15",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5890,7 +6040,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "0d4f6789-878e-72a1-b090-69cf2f3242c3",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -5904,7 +6054,7 @@ local tbl =
 						eventSpellID = 29415,
 						name = "Marksman's Spite",
 						uuid = "31fc26ba-33c6-3697-be69-04ace2cf732f",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 3,
 				},
@@ -5914,11 +6064,17 @@ local tbl =
 					{
 						category = "Event",
 						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
 						eventArgType = 2,
 						eventSpellID = 29515,
 						name = "Seiton Tenchu",
+						spellIDList = 
+						{
+							29515,
+							29516,
+						},
 						uuid = "85b82f7a-ea69-5eb6-87c2-268a26855245",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 4,
 				},
@@ -5933,10 +6089,11 @@ local tbl =
 						spellIDList = 
 						{
 							29515,
+							29516,
 							29415,
 						},
 						uuid = "d0977c20-4cc5-d2a6-97a7-adf970bc71df",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 5,
 				},
@@ -5951,7 +6108,7 @@ local tbl =
 						name = "Targeted at Me",
 						partyTargetType = "Event Target",
 						uuid = "21801a39-f772-9e60-a675-2c120844cfd0",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5964,7 +6121,7 @@ local tbl =
 						hpValue = 70,
 						name = "Self: HP <= 70%",
 						uuid = "c4246bf2-6f5f-c761-8d3f-e1401d62d0f8",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5978,7 +6135,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Self: CD Guard",
 						uuid = "bfa599a0-947b-3e85-a45c-5f8f4ec72f33",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 8,
 				},
@@ -5993,7 +6150,7 @@ local tbl =
 						name = "Self: Missing Guard Buff",
 						partyTargetNumber = 0,
 						uuid = "d3dbb6e1-bece-f69e-b614-664e5d0a602a",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 9,
 				},
@@ -6008,7 +6165,7 @@ local tbl =
 						name = "Self: Missing Unguarded Debuff",
 						partyTargetNumber = 0,
 						uuid = "76a64398-8d61-7201-bd70-a21880629ab0",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 10,
 				},
@@ -6021,7 +6178,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "LB1 Gauge",
 						uuid = "517c2217-e097-57da-9776-86ce1d706430",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 11,
 				},
@@ -6035,7 +6192,7 @@ local tbl =
 						jobValue = "DRAGOON",
 						name = "Self: DRG",
 						uuid = "e89c0e35-0932-9996-86e2-a0a6d93c0d71",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 12,
 				},
@@ -6049,7 +6206,7 @@ local tbl =
 						jobValue = "DARKKNIGHT",
 						name = "Self: DRK",
 						uuid = "29b2107a-af6f-59d3-b836-fbe2a57e6838",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 13,
 				},
@@ -6063,7 +6220,7 @@ local tbl =
 						jobValue = "PALADIN",
 						name = "Self: PLD",
 						uuid = "bc8c8ba6-60b2-3e21-a559-ecf9a527630a",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 14,
 				},
@@ -6072,7 +6229,7 @@ local tbl =
 			eventType = 2,
 			name = "Lj: PvP | LB | Defend against LBs",
 			uuid = "86bcef7b-50e5-082f-971d-d5c3fd7d03ee",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 39,
 	},
@@ -6109,7 +6266,7 @@ local tbl =
 						gVar = "ACR_RikuNIN3_CD",
 						name = "Clear Table Data",
 						uuid = "7af0c9f5-d0ec-d5c4-a444-3f80ce5b4ceb",
-						version = 2.1,
+						version = 2.2,
 					},
 					inheritedIndex = 1,
 				},
@@ -6130,7 +6287,7 @@ local tbl =
 						gVar = "ACR_RikuNIN3_CD",
 						name = "Populate Table Data",
 						uuid = "b613f871-0914-70d9-b80d-c1e51cf75cac",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6162,7 +6319,7 @@ local tbl =
 						},
 						name = "CC Maps",
 						uuid = "412e7ce4-a828-9890-934d-01c61342bde8",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6172,7 +6329,7 @@ local tbl =
 			throttleTime = 32000,
 			timeout = 45,
 			uuid = "38266338-193d-d0be-a961-cf2abda5c7fb",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 40,
 	},
@@ -6209,7 +6366,7 @@ local tbl =
 						gVar = "ACR_TensorMagnum3_CD",
 						name = "Disable CD",
 						uuid = "665d8e90-c997-14de-b6dc-b73b4c85a661",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -6239,7 +6396,7 @@ local tbl =
 						gVar = "ACR_TensorMagnum3_CD",
 						name = "Enable CD",
 						uuid = "cc44a405-32ec-6007-9208-4480966ffdc4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6260,7 +6417,7 @@ local tbl =
 						localmapid = 791,
 						name = "Rival Wings",
 						uuid = "3b853ce6-b975-baa6-b647-61c5316ff121",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -6273,7 +6430,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "058ebad1-5aa7-c9ce-8b28-6c7221af1019",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -6285,7 +6442,7 @@ local tbl =
 						contentid = 6872,
 						name = "Raven Magus",
 						uuid = "235be7f7-182d-721e-8c2a-008701fbc58d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6296,7 +6453,7 @@ local tbl =
 						contentid = 6870,
 						name = "Raven Viking",
 						uuid = "01e08e93-5869-ed5d-95e8-2476ac04e2fd",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6307,7 +6464,7 @@ local tbl =
 						contentid = 6871,
 						name = "Falcon Magus",
 						uuid = "72e21b84-0efc-6c53-b187-20dd187d3f3f",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6318,7 +6475,7 @@ local tbl =
 						contentid = 6869,
 						name = "Falcon Viking",
 						uuid = "52377f7d-51c1-5354-845d-057853980653",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6352,14 +6509,14 @@ local tbl =
 						matchAnyBuff = true,
 						partyTargetNumber = 0,
 						uuid = "7d8e8ddd-9e37-a678-9927-a25de6b266a9",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			displayPath = "Data & Helpers",
 			name = "Lj: RW | Toggle CD",
 			uuid = "465292e4-8338-277d-ad48-c44adfe7cbe0",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 41,
 	},
@@ -6396,7 +6553,7 @@ local tbl =
 						gVar = "ACR_TensorMagnum3_CD",
 						name = "Disable CD",
 						uuid = "665d8e90-c997-14de-b6dc-b73b4c85a661",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -6426,7 +6583,7 @@ local tbl =
 						gVar = "ACR_TensorMagnum3_CD",
 						name = "Enable CD",
 						uuid = "cc44a405-32ec-6007-9208-4480966ffdc4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6441,7 +6598,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "01bf16fe-1001-e0b5-b19e-13893da00ce9",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -6454,7 +6611,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "93fb6aab-008b-7b97-aca4-ca078bd876b4",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -6466,7 +6623,7 @@ local tbl =
 						contentid = 0,
 						name = "Target: Player",
 						uuid = "cef6aa3a-7ca8-0dab-b718-66cee54f0ec3",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 3,
 				},
@@ -6479,14 +6636,14 @@ local tbl =
 						name = "Target: Has Guard Buff",
 						partyTargetNumber = 0,
 						uuid = "7d8e8ddd-9e37-a678-9927-a25de6b266a9",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			displayPath = "Data & Helpers",
 			name = "Lj: PvP | Toggle CD",
 			uuid = "652fe8d9-229a-e0fc-83eb-858b670aa321",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 42,
 	},
@@ -6530,7 +6687,7 @@ local tbl =
 						setTarget = true,
 						targetType = "Detection Target",
 						uuid = "aef5bc42-bfe6-a681-84e0-a27132780481",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6545,7 +6702,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "PVP Map",
 						uuid = "3b508280-ffe4-3401-ba07-def2652791fd",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 1,
 				},
@@ -6558,7 +6715,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bot Enabled",
 						uuid = "59f5f160-a5d0-e58e-88dd-9d9c65b9d6a9",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 2,
 				},
@@ -6572,7 +6729,7 @@ local tbl =
 						conditionLua = "return TensorCore.mGetTarget() == nil",
 						name = "Self: No Target",
 						uuid = "479017e8-87a5-9f29-b37a-e46310a7581a",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 3,
 				},
@@ -6585,7 +6742,7 @@ local tbl =
 						inRangeValue = 25,
 						name = "Target: Range => 25y",
 						uuid = "748ffe88-3c9e-b1ed-ac2a-d19198ff9e55",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 4,
 				},
@@ -6598,7 +6755,7 @@ local tbl =
 						name = "Enemy: LoS",
 						partyTargetSubType = 1,
 						uuid = "ba247631-4688-85a4-a0c4-54e6765161ae",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 5,
 				},
@@ -6613,7 +6770,7 @@ local tbl =
 						name = "Enemy: Range <= 25y",
 						partyTargetType = "Detection Target",
 						uuid = "4786fa42-0845-a7f8-bbf6-5701819a82fc",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 6,
 				},
@@ -6626,7 +6783,7 @@ local tbl =
 						name = "Enemy: Guard",
 						partyTargetType = "Detection Target",
 						uuid = "d7600536-13b8-1f61-8736-81e35a2cb3c5",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 7,
 				},
@@ -6645,7 +6802,7 @@ local tbl =
 						name = "Enemy: Invul Buffs Missing",
 						partyTargetType = "Detection Target",
 						uuid = "280e4fc5-4b9f-8f74-bf67-e1ece54ff2c7",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 8,
 				},
@@ -6656,11 +6813,6 @@ local tbl =
 						category = "Filter",
 						conditions = 
 						{
-							
-							{
-								"ba247631-4688-85a4-a0c4-54e6765161ae",
-								true,
-							},
 							
 							{
 								"4786fa42-0845-a7f8-bbf6-5701819a82fc",
@@ -6676,12 +6828,17 @@ local tbl =
 								"280e4fc5-4b9f-8f74-bf67-e1ece54ff2c7",
 								true,
 							},
+							
+							{
+								"ba247631-4688-85a4-a0c4-54e6765161ae",
+								true,
+							},
 						},
 						filterTargetType = "ContentID",
 						name = "F - Enemy <= 25y Range",
 						partyTargetContentID = 0,
 						uuid = "1775b902-b84a-ade3-a351-4097e017264b",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 9,
 				},
@@ -6707,7 +6864,7 @@ local tbl =
 						name = "OR: Max Range",
 						partyTargetNumber = 0,
 						uuid = "b3132983-72af-0769-acd9-3e71d2ea6036",
-						version = 3,
+						version = 5,
 					},
 					inheritedIndex = 10,
 				},
@@ -6715,7 +6872,7 @@ local tbl =
 			displayPath = "Data & Helpers",
 			name = "Lj: PvP | HM Target Helper",
 			uuid = "91ea61f5-efab-eead-b737-4e21468f7710",
-			version = 2,
+			version = 2.1,
 		},
 		inheritedIndex = 43,
 	}, 
